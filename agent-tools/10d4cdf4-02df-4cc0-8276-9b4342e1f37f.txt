@@ -1,0 +1,2471 @@
+Modern approaches for IOS 
+XE network device 
+management on Cat9K
+with Cisco IOS XE
+Jeremy Cohoe
+Technical Marketing Engineer 
+@jeremycohoe
+Ashil Parekh
+Product Management
+@Ashil34571977
+DEVNET-1110
+Story DeWeese
+Technical Marketing Engineer 
+@storydeweese
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Ashil Parekh
+Product Management
+Jeremy Cohoe
+Technical Marketing 
+Engineer
+Story DeWeese
+Technical Marketing 
+Engineer
+Who We Are
+DEVNET-1110 2
+Who you are:
+1. Public sector
+2. Financial
+3. Education
+4. Defense
+5. MSP/Self
+6. Others
+We see “web scalers” as leaders in Programmability & Automation adoption
+Closely followed by: Financial, Education, Defense, Government, MSP… etc
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Agenda 01 Intro to Programmability
+DEVNET-1110 3
+02 YANG, API, Tooling
+03 Device Onboarding
+04 Device Configuration
+05 Device Monitoring
+06 Device Optimizations
+07 Resources, Closing & Q&A
+11:30 – 11:50: Introduction / YANG & API / Tooling 
+10 mins Ashil – Why we are here
+10 mins - Jeremy - Intro to the API’s & Tooling
+11:50 – 12:05: Device Onboarding (SZTP)
+5 mins – Ashil
+10 mins – Story 
+12:05 - 12:35: Configuration Management
+10 mins - Ashil 
+20 mins - Jeremy
+12:35 - 12:55: Monitoring and Reporting 
+5 mins - Ashil
+15 mins – Story – Telemetry & Sustainability
+12:55 – 13:05: Optimization and Troubleshooting
+10 mins – Story Livetools
+13:05 - 13:15: Conclusion, Resources and Questions
+10 mins – Story
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco Webex App
+BRKOPS-1401
+Questions? 
+Use Cisco Webex App to chat 
+with the speaker after the session
+Find this session in the Cisco Live Mobile App
+Click “Join the Discussion”
+Install the Webex App or go directly to the Webex space
+Enter messages/questions in the Webex space
+How
+Webex spaces will be moderated by the speaker until June 13, 2025.
+1
+2
+3
+4
+Enter your personal notes here
+4
+• Please ask any questions or share any 
+comments you have within the Webex 
+Space
+• We may have time for Q&A towards 
+the end of the session 
+• We are happy to discuss with you 1:1 
+after the seminar is over as well
+Intro to Programmability
+© 2025 Cisco and/or its affiliates. All rights reserved.
+➢ Fewer Sites
+➢ Less Endpoints 
+➢ Simple Network Architecture 
+AI Generated Images
+Prompt: Happy network engineer vs sad 
+network engineer - same person 
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Improved Operational Efficiency
+56%
+More than 80% organizations were able to 
+achieve process standardization, reduce Human 
+errors and improve Mean Time to Resolution( 
+MTTR) - [1]
+59%
+Operating Cost Reduction
+More than 80% organizations were able reduce 
+network outages and improve security and 
+compliance - [1]
+29%
+Faster Service Deployment
+95% Respondents were able to improve the 
+expedite the service deployment time and align 
+with their business transformation goals - [1] 
+From Networks to Business Impact: The Automation 
+Advantages
+DEVNET-1110 8
+© 2025 Cisco and/or its affiliates. All rights reserved.
+State of Network Automation Adoption
+DEVNET-1110 9
+65% activities performed manually 
+which causes 80% of outage and 
+22% of data breach[1]
+46% IT Leaders say that Legacy 
+systems are difficult to 
+automate [2]
+Manual Network 
+Management
+Legacy Network 
+Infrastructure
+Lack of Skills
+42% of IT Leaders claim their 
+organizations lack network 
+automation skills [2]
+[1] - Enterprise Network Automation, Why do you need it? – Deloitte
+[2] – Global Network Automation Report - IDC
+© 2025 Cisco and/or its affiliates. All rights reserved.
+If It Feels Repetitive, It’s Not Automation
+DEVNET-1110 10
+CLIs / Script
+WA
+N
+DC ISP
+End-User Devices Servers & Databases
+IoT
+IoT Devices
+CLIs / Script
+© 2025 Cisco and/or its affiliates. All rights reserved.
+CLI Scripting Using Python
+The First Generation of Network Automation: 
+Scripts and Struggles
+DEVNET-1110 11
+WA
+N
+DC ISP
+CLIs / Script
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Feature / Capability Structured Data (YANG, XML/JSON) Unstructured Data (CLI)
+Designed For Machine-to-machine communication Human-to-machine interaction
+Data Format Structured (XML/JSON following a schema) Free-form text, tables, headings
+Parsing & Automation Easy to parse programmatically Requires fragile screen-scraping
+Validation Schema-based (YANG) validation before commit No built-in validation; errors caught only at runtime
+Error Handling Structured errors (e.g., with tags and 
+messages) Textual errors, inconsistent messages across vendors
+Transactions Supports atomic commits (all-or-nothing changes) Commands executed line-by-line; no rollback capability
+Consistency Across 
+Vendors
+Standard models (OpenConfig, IETF) enable multivendor support Vendor-specific CLI syntax and outputs
+Change Safety Supports rollback, confirmed commits No native rollback; must script it manually
+Monitoring Integration Works with model-driven telemetry (push-based) Relies on CLI polling or SNMP
+Scalability Efficient for managing 100s or 1000s of devices at once Slow, sequential; complex to scale manually
+Extensibility Models can evolve with versioning and modularization Hard to adapt; even minor format changes break scripts
+Feedback Loop Clean input/output model for closed-loop automation No structured input/output contract
+Structured Data: The Fuel for Reliable Automation
+DEVNET-1110 12
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Structured Data 
+(YANG, XML/JSON)
+Unstructured Data 
+(CLI)
+Human Data Format & Parsing Machine-Oriented, Structured Data -Oriented, Unstructured Text
+IT Ecosystems Integration API-Driven and Event-Aware, Easily integrates 
+with ITSM, GitOps, telemetry pipelines
+Siloed and Manual, Poor integration with 
+ITSM, CI/CD, observability tools
+Multi-Vendor Complexity Standard YANG models across vendors, 
+Unified logic for multi-vendor networks
+Syntax differs by vendor, OS, and version, 
+Scripts are bloated with conditionals
+Abstraction & Intent Intent-Based and Declarative, Describe what 
+you want (intent)
+Low-Level, Procedural Logic, No intent 
+abstraction, just commands
+VS
+Structured Data: The Fuel for Reliable Automation
+DEVNET-1110 13
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Tools Protocol Stack 
+What’s the Difference? 
+DEVNET-1110 14
+WAN ISP DC
+Yang Suite
+Mang 
+Protocol 
+or 
+Operation
+Data 
+Models Resources
+Data 
+Modeling 
+Language
+Encoding Transport
+NETCONF 
+RESTCON
+gNMI
+gRPC
+Vendor 
+IETF
+OpenConfig
+xPaths YANG
+XML
+JSON
+PROTOBUF
+SSH 
+HTTPS
+TLS
+Vendor 
+Specific
+- CLI - - SSH
+Using 
+Unstructured Data
+Using 
+Structured Data
+Open Source or Infrastructure 
+Automation Tools
+© 2025 Cisco and/or its affiliates. All rights reserved.
+WAN ISP DC
+Automation Engine Network Infrastructure 
+Provisioning, Remediation, Compliance
+Telemetry & Observability 
+Collect Enrich, Store, Monitoring 
+Source of Truth Orchestration Inventory, IPAM, Circuit, Network Properties
+User Interface
+Modern Network Automation Architecture 
+DEVNET-1110 15
+Web Portals
+CLIs
+Dashboards
+IM Systems 
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Infrastructure as Code
+Version Control
+CI/CD Pipelines
+From CLI to CI/CD: Enter NetDevOps
+You can’t fully realize the benefits of network automation unless you embrace NetDevOps.
+DEVNET-1110 16
+Network 
+Engineers
+Infrastructure 
+Engineers
+NetDevOps
+Software 
+Developers & 
+QAs
+Intent-based Network Infrastructure
+Cisco Silicon One
+Industry’s most open network OS 
+IT personas
+NetOps DevOps AIOps CloudOps
+Third-Party Tools/DIY
+Network 
+Automation 
+Tools 
+Infrastructure 
+Automation 
+Tools 
+Home Grown 
+Tools 
+Open Programmable APIs NETCONF RESTCONF gNMI gRPC
+Yang Data Models OpenConfig IETF IEEE Cisco 
+Native
+Cisco Network 
+Controllers
+SD-WAN 
+Manager
+Crosswork
+Receptive to a wide range of management and orchestration strategies
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Provisioning Automation
+Bring up network devices into a functional state 
+with minimal to no-touch
+Network Plug-N-Play
+Secure Zero Touch Provisioning (ZTP/SZTP)
+Preboot eXectuion Environment (PXE)
+Software Image management
+Manage OS, certificates and third-party Linux 
+applications
+gNOI
+Guest Shell and application hosting
+Model-Driven Telemetry
+Real-time access to operational statistics
+NETCONF Dial-In gNMI Dial-In & Dial-out
+gRPC Dial-out
+On-Change and periodic telemetry 
+Day 
+0
+Day 
+2
+Day 
+N
+Model-Driven 
+Programmability
+Best in class open Programmability to empower 
+your NetOps and DevOps
+NETCONF, RESTCONF and gNMI
+YANG Data models – Cisco Native, IETF, OpenConfig, IEEE
+Day 
+1
+Automate Enterprise Networks
+With Cisco IOS-XE Programmability
+DEVNET-1110 18
+Provision. Configure. Monitor. Optimize.
+YANG
+Lets talk… about data models
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Interface Model definition
+“A Data-Model Explicitly and 
+precisely defines Data Structure, 
+Syntax and Semantics”
+About Data Models
+DEVNET-1110 20
+The YANG modules are included inside of Cisco IOS XE
+They can be ‘exported’ from the software
+They can be browsed using online/offline tools
+YANG = Yet Another Next Generation
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Feature Configuration via CLI or YANG
+DEVNET-1110 21
+via YANG Data Model
+"mdt-config-data": { 
+"mdt-subscription":[ { 
+"subscription-id": "101", 
+"base": { 
+"stream": "yang-push", 
+"encoding": "encode-kvgpb", 
+"period": "6000",
+"xpath": "/memory-ios-xe-oper:memorystatistics/memory-statistic" 
+}
+"mdt-receivers": { 
+"address": ”10.10.1.45" 
+"port": "57555" } 
+} 
+] 
+} 
+via CLI
+telemetry ietf subscription 101
+encoding encode-kvgpb
+filter xpath /memory-ios-xe-oper:memorystatistics/memory-statistic 
+stream yang-push
+update-policy periodic 6000
+source-vrf Mgmt-intf
+receiver ip address 10.10.1.45 575555
+protocol grpc-tcp
+Human-Oriented Interface Machine-Oriented Interface
+© 2025 Cisco and/or its affiliates. All rights reserved.
+YANG Models Example
+DEVNET-1110 22
+YANG Models
+XML Payload
+YANG Models → Data Models defined using the YANG language
+Data
+Gig 1/0/1
+“CL rocks!”
+enabled
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco IOS XE - YANG model API documentation
+DEVNET-1110 23
+1. There are 10 types of data models including 
+config, oper, actions, and deviations
+2. RFC 7950 YANG data modelling language are 
+the API definitions for IOS XE
+3. The YANG modules are available for download 
+from the API and are also published on 
+Github.com
+4. Notable modules are listed below for the 
+running-config, feature oper, actions and event 
+notifications
+5. XML “set” file list which modules are supported 
+on the various hardware platforms
+The YANG models are available for download directly from the running 
+IOS XE device’s NETCONF, RESTCONF, or gNMI API, and from:
+https://github.com/YangModels/yang/tree/main/vendor/cisco/xe
+Find the model for your usecase: https://www.yangcatalog.org
+Since 17.10, YANG 1.1 modules are not 
+advertised in NETCONF hello/capabilities but 
+are available by reading the ietf-yang-library 
+module
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco IOS XE – YANG model innovations
+DEVNET-1110 24
+Deep dive into YANG models and FAQ, Common Models, etc
+https://github.com/jeremycohoe/cisco-ios-xe-yang-model-innovations
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Swagger API Documentation
+DEVNET-1110 25
+IOS XE release 17.15 API definitions posted to Github:
+https://jeremycohoe.github.io/cisco-ios-xe-openapi-swagger/
+Being moved into CiscoDevNet repository
+Additional API’s being added – currently all “oper” modules included
+Native config model, openconfig, ietf, etc to be included
+Swagger API generated from YANG Suite plugin !
+API
+© 2025 Cisco and/or its affiliates. All rights reserved.
+YANG Data Models
+NETCONF RESTCONF gNMI
+Device Features
+Interface BGP QoS ACL …
+SNMP
+OpenConfig Cisco Native
+Configuration and Operation
+Intent-based 
+Network Infrastructure
+The NETCONF, RETCONF and gNMI are programmatic interfaces that provide additional
+methods for interfacing with the IOS XE device – Just like the CLI, SNMP, and WebUI is 
+used for configuration changes and operational metrics so can the programmatic 
+interfaces of NETCONF, RESTCONF and gNMI
+Programmable Interfaces
+DEVNET-1110 27
+SNMP
+YANG data models define the data 
+that is available for configuration 
+and streaming telemetry
+WebUI
+CLI
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Model Driven Programmability Interface Comparison
+DEVNET-1110 28
+Protocol Benefits NETCONF RESTCONF gNMI
+Minimum IOS XE 16.6 (2017) 16.7 (2017) 16.8 (2018)
+Default Port 830 443 9339
+Operations,,<editconfig>, 
+GET, POST, PUT, PATCH, DELETE GET, SET, SUBSCRIBE
+Encoding XML XML or JSON RFC7951JSON_IETF + Proto
+Security SSH + PKI 
+certificate or password
+HTTPS user/pass mTLS certificate
+with user authentication
+Transport Protocol SSH HTTPS HTTP/2
+Tooling YANG Suite, ncclient, 
+Netconf-console
+YANG Suite, Postman, python, 
+curl
+YANG Suite, gnmic, gnmi_cli
+Content YANG YANG YANG + Protobuf
+Benefits/Pros Mature API with candidate 
+datastores, validation, 
+rollback
+REST is very common API used 
+across industry, well know 
+operations
+Single secure API for config + 
+Telemetry
+Caveats/Cons XML can be slow & difficult to 
+use
+No telemetry support, limited 
+datastore support
+“New” API, inconsistent 
+implementations across vendors, Go 
+lang, no rollback etc
+© 2025 Cisco and/or its affiliates. All rights reserved.
+curl -X 'GET' \
+'http://0.0.0.0:8480/restconf/proxy/https://devnetsandboxiosxec9k.cisco.co
+m:443/restconf/data/Cisco-IOS-XE-interfaces-oper:interfaces/interface' \
+-H 'accept: application/yang-data+json'
+Multiple API’s, same YANG data: the choice is yours
+NETCONF RESTCONF gNMI CLI
+DEVNET-1110 29
+Request Interfaces Data
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Reply from Device
+ 
+ 
+ 
+ 
+ GigabitEthernet0/0 
+ iana-iftype-ethernet-csmacd 
+ if-state-up 
+ if-oper-state-ready 
+ 2025-06-04T16:48:26.731+00:00 
+ 1 
+ 00:50:56:bf:77:ea 
+ 1000000000 
+ … 
+…
+ 
+ 
+ 
+ 
+{
+"Cisco-IOS-XE-interfaces-oper:interface": [
+{
+"name": "GigabitEthernet0/0",
+"interface-type": "iana-iftype-ethernet-csmacd",
+"admin-status": "if-state-up",
+"oper-status": "if-oper-state-ready",
+"last-change": "2025-06-04T16:48:26.49+00:00",
+"if-index": 1,
+"phys-address": "00:50:56:bf:77:ea",
+"speed": "1000000000",
+"statistics": {
+...
+}. 
+... 
+}
+]
+}
+{ show interfaces
+"path": [
+{
+"origin": "rfc7951",
+"elem": [
+{
+"name": "Cisco-IOS-XE-interfacesoper:interfaces"
+},
+{
+"name": "interface"
+}
+]
+}
+],
+"encoding": "JSON_IETF"
+}
+© 2025 Cisco and/or its affiliates. All rights reserved.
+CLI to YANG: show run format netconf/restconf
+DEVNET-1110 30
+show run | format netconf-xml
+show run | format restconf-json
+1. This CLI addition to “show run | format” brings additional visibility into the YANG modelled configuration
+2. NETCONF with XML and JSON with RESTCONF for Cisco-IOS-XE native models only
+3. Easily convert CLI into YANG to re-use in tooling, scripts, and automation and orchestration systems
+• Requires netconf-yang Data Model Interfaces to be enabled
+• CLIs with corresponding native YANG and modeled in show run are returned
+• No support for “show run all” or additional parameters
+• NETCONF “Get-Config” RPC can also get used to get the YANG modelled configuration
+© 2025 Cisco and/or its affiliates. All rights reserved.
+About NETCONF
+DEVNET-1110 31
+Attend the ACR Session 
+tomorrow to learn more!
+1:00 PM – 2:00 PM
+BRKENS-2604
+Atomic Config Replace with 
+Cisco Catalyst 9000
+Why use NETCONF?
+• Candidate datastore
+• Easily convert CLI to YANG using format | Netconfxml
+• NETCONF Access Control Model (NACM)
+• Commonly used with Ansible
+• Confirm Commit
+• Mature RFC standard
+• NETCONF provides a programmatic interface based on standard mechanisms for 
+accessing configuration data, state data, data-model-specific Remote Procedure Call 
+(RPC) operations and events, defined in the YANG model. 
+• NETCONF uses XML formatting for machine-friendly data transfers and supports the 
+operations described below. 
+• The YANG Suite NETCONF plugin provides options to execute and visualize the YANG data 
+model.
+© 2025 Cisco and/or its affiliates. All rights reserved.
+About RESTCONF
+DEVNET-1110 32
+• RESTCONF provides a programmatic interface based on standard mechanisms 
+for accessing configuration data, state data, data-model-specific Remote 
+Procedure Call (RPC) operations and events, defined in the YANG model. 
+• The YANG Suite RESTCONF plugin provides Swagger UI and execution 
+visualization of the YANG data model.
+• Use YANG Suite or Postman tool
+Why use RESTCONF?
+• REST-like API
+• Easy to use with 
+edit & get 
+operations
+• Swagger 
+documentation
+• Commonly used with 
+cURL commands, 
+JSON-formatting and 
+Python scripting
+• Terraform enablement
+© 2025 Cisco and/or its affiliates. All rights reserved.
+About gNMI…
+DEVNET-1110 33
+Why use gNMI?
+• gNMI API supports config management 
+through the “SET” operation and 
+includes a “Subscribe” for model-driven 
+telemetry. It also has some features for 
+TLS certificate management, OS version 
+upgrades, and factory-reset API’s
+• gNMI is quickly becoming the standard 
+API used across network devices 
+because it supports device configuration 
+and telemetry all while its encoding 
+mechanism is just faster and more 
+efficient
+There are 100+ “actions” in YANG that are modelled for 
+NETCONF/RESTCONF operations, but NOT for gNMI !
+TLS certificate management, OS version upgrades, factory reset 
+100 other actions: “clear”, reset, save, copy, ping, etc NOT with gNIMI
+gNMI provides a programmatic interface based on standard mechanisms for accessing configuration data, state data, datamodel-specific Remote Procedure Call (RPC) operations and events, defined in the YANG model. gNMI supports GET, SET 
+and SUBSCRIBE operations. The YANG Suite gNMI plugin provides execution and visualization of the YANG data model.
+© 2025 Cisco and/or its affiliates. All rights reserved.
+So which API does Cisco recommend ?
+DEVNET-1110 34
+API Pros Cons
+NETCONF • Candidate datastore capability: Option to work with Running 
+datastore or candidate datastore (a sandbox-like environment for 
+testing and validation on-box before pushing code to the running 
+config)
+• Supports config, retrieving data and telemetry
+• Telemety data comes faster than SNMP
+• Confirm Commit
+• Standards-based
+• XML is slower than gNMI / gRPC
+• Machine friendly (not human friendly)
+• Requires installing libraries for ease of use 
+(ncclient)
+RESTCONF • Works like other REST-based APIs with standard operations like 
+GET, PUT, POST, etc
+• No additional libraries to install for use (REST is widely supported)
+• Standards-based
+• Swagger documentation for use of use
+• No telemetry support. If RESTCONF is the only 
+option, aggressive poling through GET requests 
+can be used in place of telemetry
+• HTML/JavaScript is commonly used for REST, 
+which is slower than gNMI / gRPC
+gNMI • Capabilities for GET, SET, and Subscribe operations
+• Telemetry data comes faster than other APIs or SNMP because 
+gRPC uses protobuf encoding which is more efficient and faster to 
+serialize & deserialize the data
+• Non-standards-based (rather it is operatorled), meaning YANG not always at parity 
+(actions,events,on-change,etc don’t work)
+• Machine friendly (not human friendly)
+gRPC • Fast Push-based telemetry • Only telemetry support, meaning no device 
+config or single gets (use gNMI)
+It depends! On the usecase, tooling maturity, NetDevOps investment, the complexity of the problem, etc
+This is a brief introduction… API’s will be covered in more detail after Day0/Onboarding
+Tooling
+YANG Suite
+Ansible
+Terraform
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Empower your NetOps with Cisco YANG Suite
+Best in class tooling for open programmability
+Simplify your device programmability journey with Cisco YANG Suite DEVNET-1110 36
+Complex Network Operations Cisco YANG Suite Customer
+Benefits
+Simplified migration 
+from CLI and SNMP to 
+YANG
+Toolkit to integrate 
+with existing 
+workflows
+Guided workflow for 
+all things YANG
+https://developer.cisco.com/yangsuite
+https://github.com/CiscoDevNet/yangsuite
+API Testing and Validation 
+Environment for 
+NETCONF, RESTCON, gNMI & gRPC
+Use Cases
+Legacy Protocol 
+Migration
+Device 
+Automation
+Network 
+Monitoring
+Compliance and 
+Coverage 
+Get hands-on using the new learning lab!
+https://developer.cisco.com/learning/labs/intro-yangsuite/
+Docker container innovation 1 container 
+W
+A
+N
+IS
+P
+D
+C
+Free and publicly available!
+© 2025 Cisco and/or its affiliates. All rights reserved.
+What is Ansible?
+DEVNET-1110 37
+• Open-source configuration management tool
+• Commercially supported by Red Hat
+• Declarative and idempotent
+• Ansible can be Imperative when needed
+• Can manage a wide range of systems: 
+VMs, network devices, cloud instances, etc.
+• Agentless: no requirement for installation of application software to 
+run
+• Has Python server-side dependencies
+Role – set of playbooks
+Playbook – repeatable standard config
+Play – set of tasks
+Task – single action referencing a module
+Module – reusable standalone script
+http://docs.ansible.com/ansible/latest/YAMLSyntax.html
+© 2025 Cisco and/or its affiliates. All rights reserved.
+https://github.com/ansible-collections/cisco.ios
+https://docs.ansible.com/ansible/latest/collections/ansible/netcommon/netconf_config_module.html
+Ansible with Cisco Catalyst & IOS XE
+Integrations with Cisco IOS XE & Catalyst 9000:
+2 CLI modules are most common:
+ios_config – config CLI
+ios_command – show CLI
+Various CLI feature modules have been created to 
+support specific usecases including: bgp, l2_interface, 
+ntp, vlan, vrf, etc
+The programmatic API interfaces of NETCONF/ 
+RESTCONF/GNMI are also supported with a variety of 
+modules and playbooks
+DevNet has code samples, learning labs, and sandbox
+Ansible has full support for configuration management of Cisco IOS XE and Catalyst 9000 using 
+plugins for CLI, SNMP, and for the YANG based API’s including NETCONF, RESTCONF, and gNMI.
+DEVNET-1110 38
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Terraform with Cisco Catalyst & IOS XE
+Documentation on registry https://registry.terraform.io/providers/CiscoDevNet/iosxe/latest
+Source code in Cisco DevNet GitHub repo: https://github.com/CiscoDevNet/terraform-provider-iosxe/
+RESTCONF guide https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_restconf.html
+CLI RPC YANG API https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/17121/Cisco-IOS-XE-cli-rpc.yang
+The 1 ”iosxe” terraform provider manages configuration declaratively across 19 features using 98 resources & data sources
+There are 2 additional resources for imperative configuration using both CLI and YANG
+The imperative resources take YANG modelled inputs and the Cisco-IOS-XE-cli-rpc.YANG is used to abstract CLI over RESTCONF
+Terraform interfaces with 
+the IOS XE RESTCONF API
+Declarative support Imperative support iosxe_restconf
+iosxe_cli
+CLI RPC YANG Model
+DEVNET-1110 39
+© 2025 Cisco and/or its affiliates. All rights reserved.
+DEMO: Terraform Add Device Config
+DEVNET-1110 40
+Use Terraform to manage the gRPC Dial-Out Telemetry subscriptions
+https://registry.terraform.io/providers/CiscoDevNet/iosxe/latest/docs/resources/mdt_subscription
+Example files: https://github.com/jeremycohoe/cisco-ios-xe-mdt/tree/master/sustainability
+1. Ensure Docker is installed
+2. Run the following commands 
+1. docker pull jeremycohoe/tig_mdt
+2. docker run -ti -p 3000:3000 -p 
+57500:57500 jeremycohoe/tig_mdt
+3. Identify the container ID
+1. docker ps
+4. Enter into the container
+1. docker exec -it CONTAINER_ID
+/bin/bash
+1. Note: replace CONTAINER_ID 
+with the ID found in step 3
+5. Navigate to the correct folder
+1. cd
+2. cd cisco-ios-xe-panda-lab-terraform
+6. Modify the device credentials in the header.tf
+file
+provider "iosxe" { 
+username = "admin"  replace with 
+Cisco IOS XE device username
+password = "XXXXXXXX"  replace 
+with Cisco IOS XE device password
+url = "https://your-switch-hostnameor-ip"  replace with Cisco IOS XE device 
+hostname or I
+}
+7. Configure the Cisco IOS XE device using 
+Terraform
+© 2025 Cisco and/or its affiliates. All rights reserved.
+They can coexist… it’s not an either/or story
+DEVNET-1110 41
+• Terraform keeps state locally
+• Terraform knows what is configured 
+vs desired end-state
+• Terraform can automatically 
+destroy/recreate resources
+• Ansible mutates the infrastructure
+• Ansible does not keep state 
+(mostly)
+• Terraform can call Ansible to 
+perform tasks post resource 
+deployment (e.g., on VMs 
+deployed)
+https://developer.hashicorp.com/terraform https://www.redhat.com/en/ansible-collaborative
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Tooling Comparison
+DEVNET-1110 42
+Tool YANG Suite Ansible Terraform
+Use Case To understand how 
+YANG models work
+To help build a payload
+Task-based tooling Infrastructure-as-Code 
+(IaC) tooling
+Supported Protocols NETCONF, RESTCONF, 
+gNMI, gRPC (and more 
+capabilities such as 
+diffs, SNMP to YANG, 
+etc)
+NETCONF, RESTCONF RESTCONF
+Benefits Getting started to 
+understand YANG 
+models and build 
+payloads
+Imperative – procedural 
+(step-by-step)
+Declarative
+Interface GUI web tool CLI / YAML files CLI / HCL (similar to 
+JSON) files
+This is not a complete list!
+Other common tools: Postman(REST), gNMIc, Python, GoLang, https://httpie.io
+Device Onboarding
+I just received 5000 
+switches. How can I onboard 
+them reliably, efficiently and 
+at scale?
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 44
+Why It’s Time for a Change?
+Limitations of Manual Network Provisioning
+Time Consuming & 
+Error prone 
+Limited Scalability with 
+High Operational Costs
+Security Risks
+AI Generated Image
+Prompt: A real person in a server room, surrounded by racks 
+of switches and servers. The person has connected their 
+laptop to one of the racks with a wire and is intently working 
+on their laptop. The server room is well-lit with a cool, bluetoned lighting, reflecting off the metallic surfaces of the 
+servers. The person is focused, with a look of concentration 
+on their face, as they navigate through their laptop. The 
+background shows rows of servers, with blinking lights 
+indicating active connections and data transfer.
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 45
+Day – 0 Network Automation 
+Zero-Touch Provisioning ZTP Server
+15%
+------------------------
+Organizations identified a supply 
+chain compromise as the source of 
+a data breach [1]
+$4.8 Million
+------------------------
+Is the global average cost of a data 
+breach, increased by 10% 
+compared to the previous year [1]
+[1] - Cost of a Data Breach Report 2023/24 -
+IBM
+AI Generated Image
+Prompt: A detailed illustration of an enterprise network, 
+featuring a large main campus building at the center, 
+surrounded by only 4 to 5 smaller branch office buildings. 
+The network connections between the main campus and 
+branch offices are clearly depicted, with lines representing 
+data flow. The main campus is modern and sleek, with glass 
+windows and a well-maintained exterior. The branch offices 
+are smaller but share a similar architectural style. The 
+background includes a subtle cityscape, with a clear blue 
+sky and a few scattered clouds.
+© 2025 Cisco and/or its affiliates. All rights reserved.
+DHCP Server
+SZTP/Bootstrap Server
+Restconf Server
+SUDI
+Public Key
+Network Admin
+Database/ Web Server
+(Artifacts)
+Cisco MASA Server
+Owner Certificate
+Conveyed Information
+TAm
+SUDI
+Certificate
+SUDI
+Private Key
+Cisco IOS-XE
+TLS Handshake, SUDI Certificate
+Server Certificate
+Get Bootstrapping Data | Without signed-data-preferred
+Bootstrapping Artifacts: 
+• Ownership Voucher 
+• Owner Certificate
+• Onboarding Information
+Get Bootstrapping Data | Signed-data-preferred
+OC | OV | Redirect Info | Trust Anchor
+1
+3
+How Secure ZTP works
+DEVNET-1110 46
+2
+MASA=Manufacturer Authorized Signing Authority
+MASA is a cloud service that enables certificate signing
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Manual Provisioning vs ZTP vs SZTP
+DEVNET-1110 47
+Manual 
+Provisioning ZTP Secure - ZTP
+Provisioning Automation
+Configuration Consistency
+Scalability
+End to End Security
+Audit Logs
+Easy Image Upgrade
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+© 2025 Cisco and/or its affiliates. All rights reserved.
+ZTP, Gust Shell with CentOS 8 and Python 3
+Intent-based 
+Network Infrastructure
+Guest Shell
+(CentOS 8)
+IOS XE
+Python / YANG / CLI / EEM APIs
+https://www.centos.org/
+DEVNET-1110 48
+• ZTP runs when there is no config and DHCP Option 43 is set
+• Embedded CentOS linux container with API’s into IOS XE
+• Disabled by default, enable with interface config + “guestshell enable” CLI
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Example Python ZTP Script (ztp-simple.py)
+https://github.com/jeremycohoe/IOSXE-Zero-Touch-Provisioning
+DEVNET-1110 49
+© 2025 Cisco and/or its affiliates. All rights reserved.
+NETCONF API
+DEVNET-1110 50
+The NETCONF interface on Cisco IOS XE is accessible from 
+within the Guest Shell, which can be used at Day 0. No interface 
+configuration or connectivity is required.
+The ncclient Python library can be used to connect to the 
+NETCONF interface when there is no IP connectivity, similar to 
+the Python CLI modules and API. This can be used by ZTP at Day 
+0 to programmatically configure the device using either CLI or 
+YANG.
+Authentication from Guest Shell to NETCONF is still required, both credentials and certificates are supported
+get_hostname.py example at https://github.com/jeremycohoe/ncclient-get-hostname
+ztp-Netconf.py example at. https://github.com/jeremycohoe/IOSXE-Zero-Touch-Provisioning/blob/master/ztp-netconf.py
+ZTP
+CLI API
+Enable NETCONF
+Enable AAA
+NETCONF API
+Preform RPC Actions
+Programmatic Configuration 
+of device features
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Admin Setup for Secure ZTP Workflow
+DEVNET-1110 51
+1 Order 5000 new switches
+2
+Receive 5000 new switches 
+with serial numbers for each
+F01 F02 F03
+3
+Add each serial number 
+(+PDC) to MASA
+4
+Generate OV per device from 
+MASA
+5
+OV1 OV2 OV3
+Put OVs into bootstrapping 
+service
+6
+Devices onboard using OV 
+with its serial number
+Day 0 SZTP onboarding complete!
+© 2025 Cisco and/or its affiliates. All rights reserved.
+RFC8572 Secure ZTP
+DEVNET-1110 52
+Some security requirements for classic ZTP are resolved using Secure ZTP:
+• Management system needs to validate the device
+• Device needs to validate the server
+• Device must validate the data is what server sent
+RFC details: https://www.rfc-editor.org/rfc/rfc8572.html
+1. Conveyed Information: used to encode the redirect information and onboarding information (switch config) 
+2. Ownership Certificate: used by a device to verify the signature over the conveyed information
+3. Ownership Voucher: used to verify a device owner as defined by the manufacturer (from the MASA)
+Secure Z ero Touch Provisioning Device
+Turn on
+DHCP Server Bootstrapping
+(RESTCONF) 
+Server
+RFC8572 (2019)
+DHCP Discovery
+Option 143 (136), URL List
+TLS Handshake; SUDI Client Certificate
+Server Certificate
+Validate client
+using SUDI
+get- bootstrapping- data using YANG- modeled RPC POST Request
+Bootstrapping Artifacts:
+• Ownership Voucher
+• Owner Certificate
+• Conveyed Information
+Guestshell
+Device Trust
+Anchor
+Ownership
+Voucher
+(RFC 8366)
+Ownership
+Certificate
+Conveyed
+Information
+Encoded Redirect Traffic
+and Onboarding
+Information
+Validate Server
+Configuration Scripts
+Update Image Information
+NETCONF Configuration
+As part of the SZTP RFC, the device supports image upgrade as part of the conveyed information 
+Classic Zero Touch Provisioning Secure Zero Touch Provisioning
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 53
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Learn more about Secure Zero Touch Provisioning
+DEVNET-1110 54
+https://blogs.cisco.com/developer/secureztp01
+SZTP Blog 
+https://github.com/sdeweese/sztp
+Cisco SZTP Guide ZTP guide for hands-on lab
+https://github.com/sdeweese/CLUS22-LTROPS1836-programmabilty-andautomation/blob/main/ZTP2.md
+ZTP Script repository
+https://github.com/jeremycohoe/IOSXE-Zero-Touch-Provisioning
+Device Configuration
+How can I configure all 
+5000 new switches reliably, 
+efficiently and at scale?
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Why It’s Time for a Change?
+DEVNET-1110 56
+• The Complexity and Struggles of CLI-Based Automation
+Creating 
+Configurations That 
+Just Work
+Config
+</>
+Error Handling & 
+Rollback
+Scalability & Operational 
+Efficiency
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Why It’s Time for a Change?
+DEVNET-1110 57
+1. Declarative Config Management 
+Verify before apply
+Terraform
+2. Two-Phase Commit
+1. Atomic Config Replace 
+2. Multiple Rollback Options
+Instant Rollback 
+Post Deployment Rollback 
+Transactional Config Change
+1. Programmable Interfaces 
+APIs & Yang Models
+NETCONF RESTCONF
+2. Infrastructure as Code
+Creating 
+Configurations That 
+Just Work
+Error Handling & 
+Rollback
+Scalability & Operational 
+Efficiency
+© 2025 Cisco and/or its affiliates. All rights reserved.
+YANG Data Models
+NETCONF RESTCONF gNMI gRPC
+Device Features
+Interface BGP QoS ACL …
+SNMP
+OpenConfig Cisco Native
+Configuration and Operation
+Intent-based 
+Network Infrastructure
+The NETCONF, RESTCONF, gNMI and gRPC are programmatic interfaces that provide 
+additional methods for interfacing with the IOS XE device – Just like the CLI, SNMP, and 
+WebUI is used for configuration changes and operational metrics so can the programmatic 
+interfaces of NETCONF, RESTCONF, gNMI, and gRPC.
+IOS XE programmability and Telemetry “Stack”
+DEVNET-1110 58
+SNMP
+YANG data models define the data 
+that is available for configuration 
+and streaming telemetry
+WebUI
+CLI
+NETCONF
+© 2025 Cisco and/or its affiliates. All rights reserved.
+NETCONF over SSH
+DEVNET-1110 60
+IOS XE
+NETCONF/SSH 
+port 830
+• NETCONF uses SSH port 830 but is independent from the SSH service
+• ACL can ben applied for this interface as necessary
+• Laptop
+• Client
+• Workstation
+• Orchistrator
+• Etc
+© 2025 Cisco and/or its affiliates. All rights reserved.
+IOS XE NETCONF Datastores
+DEVNET-1110 61
+Running Running-config
+Candidate Candidate config
+“A Datastore holds a copy of the configuration data 
+that is required to get a device from its initial default 
+state into a desired operational state”
+Running is the default and only mandatory Datastore
+The Candidate Configuration feature enables support 
+for candidate capability by implementing RFC 6241 
+with a simple commit option.
+The candidate datastore provides a temporary 
+workspace in which a copy of the device's running 
+configuration is stored.
+The candidate configuration supports the confirmed 
+commit capability
+https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1717/b_1717_programmability_cg/m_1717_prog_yang_netconf.html#id_78218
+Commit with
+confirm
+© 2025 Cisco and/or its affiliates. All rights reserved.
+How to enable NETCONF ?
+DEVNET-1110 62
+Cat9k-1#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+Cat9k-1(config)#aaa new-model
+Cat9k-1(config)#aaa authentication login default local
+Cat9k-1(config)#aaa authorization exec default local
+Cat9k-1(config)#username admin privilege 15 password cisco
+Cat9k-1(config)#netconf-yang
+Cat9k-1(config)#
+Enable AAA
+Enable NETCONF
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Example NETCONF GET IETF-Interfaces
+DEVNET-1110 63
+IETF-interfaces.YANG GET-config operation 
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Demo: Generate Python from NETCONF
+DEVNET-1110 64
+Access YANG Suite > 
+Protocols > NETCONF
+Select YANG model then 
+Build RPC payload
+Select Replays
+Select Generate Python 
+script
+© 2025 Cisco and/or its affiliates. All rights reserved.
+NETCONF + Ansible
+DEVNET-1110 65
+Similar to the “Generate Python” functionality, a new 
+functionality generates YAML formatted for Ansible.
+Requirements
+1. Install Ansible
+2. Install NETCONF collection:
+ansible-galaxy collection install NETCONF
+- name : conf-host
+hosts: c9300
+connection: netconf
+gather_facts: no
+tasks:
+- name: hostname-conf
+netconf_config:
+xml: |
+ 
+ 
+ c9300-pod29 
+ 
+ 
+© 2025 Cisco and/or its affiliates. All rights reserved.
+NETCONF + Ansible Update Interface Description Demo
+DEVNET-1110 66
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco-IOS-XE-CLI-RPC.YANG
+DEVNET-1110 67
+https://github.com/YangModels/yang/blob/main/vendor/cisco/xe/1791/Cisco-IOS-XE-cli-rpc.yang
+This YANG data model allows sending CLI through the YANG API interfaces
+Previously only YANG modelled data was supported 
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Get Modelled Config CLI RPC
+DEVNET-1110 68
+RPC:
+ 
+ 
+ 
+• Sending the “get-modelled-config-clis” RPC returns 
+the modelled running-config in CLI format
+• Anything not modelled will not be returned (AppH)
+• Unsupported model config will be ignored (AppH)
+• This is used as the template to update the device with 
+after being modified as needed
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Enable IPv6 on IOS XE using YANG models
+DEVNET-1110 69
+Automate with Python
+TECENT-2150 69
+Configuration payload
+ 
+ 
+ 
+ 
+ 
+ 1 
+ 
+ 
+ 
+ 
+Send to device 
+over a NETCONF 
+session
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Introducing Atomic Configuration Replace
+DEVNET-1110 70
+Apply configuration changes 
+as a single transaction. All 
+changes succeed, 
+or none do
+Atomic Transaction
+System verifies configuration 
+integrity before applying. 
+Catches potential 
+errors early
+Validate Configuration
+If issues arise, revert to last 
+known good configuration 
+immediately
+Config Rollback
+Staging
+Memory
+Validate 
+Config
+Staging 
+Environment
+Apply 
+Config
+Write
+Read
+Write
+Read
+Validate 
+Request
+Validate
+Response
+Commit 
+Request
+Commit
+Response
+IOSd
+IOS –
+Running 
+Config
+IOS –
+Running 
+Config
+Watch the recording:
+BRKENS-2604
+Atomic Config Replace with 
+Cisco Catalyst 9000
+RESTCONF
+© 2025 Cisco and/or its affiliates. All rights reserved.
+YANG Suite RESTCONF
+DEVNET-1110 72
+RESTCONF provides a programmatic interface based on standard mechanisms for accessing configuration data, state data, 
+data-model-specific Remote Procedure Call (RPC) operations and events, defined in the YANG model. The YANG Suite 
+RESTCONF plugin provides Swagger UI and execution visualization of the YANG data model.
+YANG Suite RETSCONF replaces the need for POSTMAN, which 
+doesn’t have integration with YANG models
+© 2025 Cisco and/or its affiliates. All rights reserved.
+REST vs RESTCONF: not the same!
+DEVNET-1110 73
+REST
+API
+GET
+POST
+PUT
+DELETE
+“A framework for client-server communications”
+RESTCONF
+“REST-like protocol for accessing 
+YANG models”
+YANG Data Models
+Device Features
+Interface BGP QoS ACL …
+SNMP
+Open Native
+Configuration and Operation
+NETCONF RESTCONF gNMI gRPC
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Enable RESTCONF
+DEVNET-1110 74
+Cat9k-1#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+Cat9k-1(config)#restconf
+Cat9k-1(config)#ip http secure-server
+Enable RESTCONF
+Enable HTTP server
+© 2025 Cisco and/or its affiliates. All rights reserved.
+YANG Suite RESTCONF Demo
+DEVNET-1110 75
+© 2025 Cisco and/or its affiliates. All rights reserved.
+RESTCONF + Ansible
+DEVNET-1110 76
+- name: interface
+hosts: HOST_NAME_HERE
+gather_facts: no
+tasks:
+- name: interfaces_oper
+ansible.netcommon.restconf_get:
+# Output can either be json or xml
+output: json
+path: Cisco-IOS-XE-interfaces-oper:interfaces
+Requirements
+1. Install Ansible
+2. Install the required 
+collection:
+ansible-galaxy 
+collection install 
+ansible.netcommon
+© 2025 Cisco and/or its affiliates. All rights reserved.
+IPsec tunnel + cloud automation with Terraform
+Cisco Catalyst 9300X/9400X IOS XE
+RESTCONF / YANG with Terraform Internal 
+resources
+Branch 1
+Branch 2, N
+1. Terraform configures the IPsec tunnel between 
+the 9300X and the cloud service where the 
+internal resources are available
+2. Terraform also manages the cloud-native 
+resources including certificate key management 
+and IP subnetting
+3. Connections between VPC, VPN, CGW and 
+device certificates, tunnels, and interfaces are 
+created
+1. Tunnel
+2. Proposal
+3. Policy
+4. Keyring
+5. Profile
+6. IPSEC Transform
+7. IPSEC Profile
+8. Tunnel Interface
+1. Virtual Private Cloud (VPC)
+2. Virtual Private Network (VPN)
+3. Customer Gateway (CGW)
+AWS
+AWS
+DEVNET-1110 77
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Terraform + Crypto IPsec Demo
+DEVNET-1110 78
+gNMI
+© 2025 Cisco and/or its affiliates. All rights reserved.
+gRPC and gNMI
+gRPC
+Network Management Interface
+Google
+Remote Procedure Call
+gRPC gNMI
+C9300#show run | sec telemetry
+telemetry ietf subscription 101
+encoding encode-kvgpb
+filter xpath /process-cpu-ios-xe-oper:cpu-usage/cpuutilization/five-seconds
+source-address 10.1.1.5
+stream yang-push
+update-policy periodic 500
+receiver ip address 10.1.1.3 57500 protocol grpc-tls profile 
+myca
+C9300#show run | i gnxi
+gnxi
+gnxi secure-trustpoint gnxi-tls-cert
+gnxi secure-server
+gnxi secure-port 9339
+show gnxi state detail
+DEVNET-1110 80
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Enable gNMI
+Cat9k-1#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+Cat9k-1(config)# gnmi-yang
+Cat9k-1(config)# gnmi-yang server
+Cat9k-1(config)# gnmi-yang port 50052
+Enable gNMI
+Config server
+Port
+DEVNET-1110 81
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Enabling gNxI: secure-server
+Cat9k-1#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+Cat9k-1(config)# gnxi secure-trustpoint < >
+Cat9k-1(config)# gnxi secure-server Use trustpoint
+Create a trustpoint
+Cat9k-1#conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+Cat9k-1(config)# gnxi secure-init
+Alternative approach:
+Alias for above 
+config
+DEVNET-1110 82
+© 2025 Cisco and/or its affiliates. All rights reserved.
+gNMI GET IETF Interfaces
+DEVNET-1110 83
+© 2025 Cisco and/or its affiliates. All rights reserved.
+gNMI + Ansible
+DEVNET-1110 84
+Requirements
+1. Install Ansible
+2. Install the required collection
+ansible-galaxy collection install nokia.grpc
+- name : gNMI playbook
+gather_facts: false
+hosts: MY_HOST_NAME
+collections:
+- nokia.grpc
+tasks:
+- name: gNMI RPC
+gnmi_config:
+update:
+- path: system/config/hostname
+val: set-by-ys-gnmi-ansible
+register: testout
+- name: dump test output
+debug:
+msg: '{{ testout.output }}' 
+Note: the ansible gnmi integration works only with OpenConfig model
+© 2025 Cisco and/or its affiliates. All rights reserved.
+gNMI + Ansible demo
+DEVNET-1110 85
+Device Monitoring
+How can I monitor all 
+5000 new switches reliably, 
+efficiently and at scale?
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Lack of Real-Time and 
+Granular Monitoring Security Risks Scalability and 
+Performance Bottlenecks
+Why It’s Time for a Change?
+DEVNET-1110 87
+Challenges of SNMP Monitoring
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Storage
+Time Series Database
+Monitoring
+and Visualizations
+https://hub.docker.com/r/jeremycohoe/tig_mdt https://github.com/jeremycohoe/cisco-ios-xe-mdt
+https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1715/b_1715_programmability_cg/m_1715_prog_ietf_telemetry.html
+Collector/Receiver
+Decodes to text
+Telemetry Data Flow
+DEVNET-1110 88
+Cisco IOS XE Devices
+Cisco C9610-SUP-3 & 3XL
+Powered by Cisco Silicon One E100 & K100
+Cisco C9350 Series
+Powered by Cisco Silicon One A100
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Splunk integration
+DEVNET-1110 89
+Storage
+Time Series Database
+Monitoring
+and Visualizations
+Collector/Receiver
+Decodes to text
+Cisco IOS XE Devices
+89
+Cisco C9610-SUP-3 & 3XL
+Powered by Cisco Silicon One E100 & K100
+Cisco C9350 Series
+Powered by Cisco Silicon One A100
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco-on-Cisco Telemetry Integrations ?
+DEVNET-1110 90
+Q: How does Cisco consume telemetry from IOS XE ?
+A: The Cisco software controllers also use the gRPC & NETCONF telemetry interfaces to collect data
+Catalyst Center Catalyst SD-WAN
+A v a i l a b l e i n 2 0 . 1 6 +
+Meraki Dashboard
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Dial In: Collector establishes a connection to the device then subscribes to telemetry (pub/sub)
+Dial Out: Telemetry is pushed from the device to the collector based off configuration (push)
+Model Driven Telemetry Interfaces
+DEVNET-1110 91
+XML, JSON, proto and 
+kvGPB encoding
+Consistent YANG data 
+models between interfaces
+On-change event and timebased publication options
+Intent-based 
+Network Infrastructure
+Publication / Subscription
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Model Driven Telemetry Interface Comparison
+DEVNET-1110 92
+NETCONF gRPC (Dial-Out) gNMI
+Minimum IOS XE Version 16.6 (2017) 16.10 (2018) Dial-In: 16.12 (2019)
+gRPC tunnel (2023)
+Telemetry Direction Dial-In,
+IOS XE is server
+Dial-Out
+IOS XE is client
+Dial-In
+IOS XE is server
+Dial-Out
+gRPC Tunnel
+Configuration Dynamic
+per session
+Static
+per configuration
+Dynamic
+per session
+Telemetry Collector Client Server Client
+Encoding XML KV GPB JSON_IETF + PROTO
+Security SSH + PKI
+certificate or 
+password
+mTLS or plain-text mTLS certificates
+mTLS cert only or
+mTLS cert + user/pass authentication
+Transport Protocol SSH HTTP2 HTTP2
+Data Models YANG YANG YANG
+Network 
+architecture, 
+security 
+posture and 
+policy, YANG 
+data modules, 
+tools and 
+language 
+preferences, 
+and standards, 
+and software 
+version, are 
+some 
+considerations 
+when 
+leveraging the 
+various MDT 
+interfaces
+• NETCONF for RFP/compliance use only – not really seen in use in production
+• gRPC for most enterprises: the NetOps configures the telemetry to push to the server
+• gNMI for leading edge: NetDevOps accesses the network device
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco Telemetry Data Broker (Telegraf)
+DEVNET-1110 93
+https://cs.co/telemetrybroker aka https://www.cisco.com/c/en/us/products/security/telemetry-broker/index.html
+https://blogs.cisco.com/security/taking-full-control-of-your-telemetry-with-the-intelligent-telemetry-plane
+Cisco Telemetry Broker provides many benefits include brokering, filtering, and transforming 
+data. It provides the ability to replicate telemetry data.
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Publication options
+DEVNET-1110 94
+Feature Model “Periodic” Notifications
+Time based publication
+Minimum interval 100 centiseconds (1s)
+Feature Model “On-Change” Notifications
+Event Notifications (failed login, optic fault, etc)
+State and Configuration
+OpenConfig YANG with GNXI, not NETCONF
+On-Change Periodic
+t t t t t t t t t t t t t t
+We’ll focus on periodic in this session because it is the most common!
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Interface CPU 
+Impact
+PCAP file 
+size/data 
+size (MB)
+Data byte 
+Rate
+Data bit 
+rate
+Average 
+Packet 
+Rate 
+(sec)
+Average 
+Packet 
+Size 
+(bytes)
+gNMI +3% 23 MB 6 kBps 53 kbps 5 1180
+gRPC +3% 69 MB 19 kBps 155 kbps 58 333
+NETCONF +2% 83 MB 23 kBps 185 kbps 29 780
+RESTCONF +4% 200 MB 35 kBps 281 kbps 37 945
+SNMP * +6% 120 / 87 24 kBps 197 kbps 90 273
+Model Driven Telemetry: usage comparison
+DEVNET-1110 95
+60-minute collection sample with 60-second update interval
+NETCONF gNMI gRPC
+This demonstrates that even when SNMP is only measuring Interfaces the load is still significantly higher 
+than YANG which is measuring significantly more YANG data
+17 xpaths collected at 60 second update interval
+/arp-ios-xe-oper:arp-data
+/cdp-ios-xe-oper:cdp-neighbor-details
+/environment-ios-xe-oper:environment-sensors
+/if:interfaces-state
+/interfaces-ios-xe-oper:interfaces/interface
+/ios:native
+/lldp-ios-xe-oper:lldp-entries
+/matm-ios-xe-oper:matm-oper-data
+/mdt-oper:mdt-oper-data/mdt-subscriptions
+/memory-ios-xe-oper:memory-statistics/memory-statistic
+/oc-if:interfaces/interface/state/counters
+/oc-platform:components
+/oc-sys:system
+/platform-ios-xe-oper:components
+/poe-ios-xe-oper:poe-oper-data/poe-switch
+/process-cpu-ios-xe-oper:cpu-usage/cpu-utilization
+/process-memory-ios-xe-oper:memory-usage-processes
++ Device-hardware-oper + Switch-stack-oper + more ?
+© 2025 Cisco and/or its affiliates. All rights reserved.
+filter xpath /process-cpu-ios-xe-oper:cpu-usage/cpu-utilization
+Model Metadata with YANG Suite
+DEVNET-1110 96
+The CLI config to enable MDT 
+requires the “filter xpath” which 
+defines which YANG data to 
+publish
+Use YANG Suite to find the prefix 
+and xpath from the YANG models 
+to use in the configuration
+Configuration Guide:
+https://www.cisco.com/c/en/us/td
+/docs/iosxml/ios/prog/configuration/1610/b
+_1610_programmability_cg/model
+_driven_telemetry.html
+filter xpath / PREFIX : XPATH 
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Configure a gRPC Telemetry Subscription
+DEVNET-1110 97
+Configuring telemetry subscriptions like the following to collect CPU data over time
+configure terminal
+telemetry ietf subscription 1
+encoding encode-kvgpb
+filter xpath /process-cpu-ios-xe-oper:cpu-usage/cpu-utilization
+stream yang-push
+update-policy periodic 60000
+receiver ip address 10.1.1.3 57500 protocol grpc-tcp
+See more examples at: https://github.com/jeremycohoe/cisco-ios-xe-mdt
+On Cisco IOS XE Device:
+© 2025 Cisco and/or its affiliates. All rights reserved.
+What it receives 
+What it does
+What it is
+Enables energy meter for Switch System Power and PoE 
+switchport power consumption
+Platforms: C9200, C9300, C9400
+Enhanced Energy Metering
+DEVNET-1110
+SB-Salone1-C9324H#sho power inline meter 
+Module Available Used Remaining
+(Watts) (Watts) (Watts) 
+------ --------- -------- ---------
+1 860.0 120.0 740.0
+Interface Meter Update Hourly Metered Metered Energy in MilliWattSec (15min Buckets) 
+Time Value (MilliWattSec) 
+---------- ----------------------- -------------------- ------------------------------------------------------
+------------------------------------------------------
+Gi1/0/1 2024-10-22 11:21:09 PST 0 0-0-0-0-0-0-0-0-0-0-0-0
+Gi1/0/2 2024-10-22 11:21:09 PST 10507380 1465368-3553224-3558320-1930468-0-0-0-0-0-0-0-0
+System Energy is power consumed by the system for a 
+specific duration, measured in unit of Watt Second. Macrometered window size of 3-hours with 12 x 15-minute micrometers
+Gives the visibility within the windows of consumption that can 
+be further analyzed and considered for carbon intensity 
+reporting, density-based usage analysis and so on.
+Ledger on Energy consumption for System Power and PoE Port 
+with a bucketized data of 15 minutes each.
+Meter start time 2024-10-22 10:36:34 PST
+Energy Data For Last 180 Minute
+System Energy System Meter Update 
+Mod Model No (MilliWattSec) Time 
+--- -------------------- -------------- ------------------------
+1 C9300-24H 234894600 2024-10-22 11:32:39 PST 
+--- -------------------- -------------- ------------------------
+System Meter 
+PoE Port Meter 
+IOS XE 17.15.1 
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+15 minutes/bucket #
+Hour-2
+Hour-3
+Hour-1
+15 min
+30 min
+45 min
+60 min
+75 min
+90 min
+105 min
+120 min
+135 min
+150 min
+165 min
+180 min
+Power 
+Telemetry
+98
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Subscription to the new platform data
+DEVNET-1110 99
+telemetry ietf subscription 79007
+encoding encode-kvgpb
+filter xpath /platform-ios-xe-oper:components/component/platform-properties/platform-property
+source-address 172.26.202.111
+stream yang-push
+update-policy periodic 300000
+receiver ip address 172.26.202.69 57000 protocol grpc-tcp
+telemetry ietf subscription 79008
+encoding encode-kvgpb
+filter xpath /poe-ios-xe-oper:poe-oper-data/poe-port-detail
+source-address 172.26.202.111
+stream yang-push
+update-policy periodic 30000
+receiver ip address 172.26.202.69 57000 protocol grpc-tcp
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 100
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 101
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 102
+CLI Telemetry
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Auto-off StackPower PSU
+DEVNET-1110 103
+Switch # 5 
+Switch # 6 
+Switch # 7 
+Switch # 8 
+Switch # 1 
+Switch # 2 
+Switch # 3 
+Switch # 4 
+1A 1B
+2A 2B
+3A 3B
+4A 4B
+5A 5B
+6A 6B
+7A 7B
+8A 8B
+- PSU Active
+- PSU auto-off
+- Stack-power group
+8 x C9300X switch stack
+2 StackPower Domains
+16 Active PSUs
+8 x C9300X switch stack
+2 StackPower Domains
+4 Active PSUs
+Switch # 5 
+Switch # 6 
+Switch # 7 
+Switch # 8 
+Switch # 1 
+Switch # 2 
+Switch # 3 
+Switch # 4 
+1A 1B
+2A 2B
+3A 3B
+4A 4B
+5A 5B
+6A 6B
+7A 7B
+8A 8B
+© 2025 Cisco and/or its affiliates. All rights reserved.
+StackPower Power draw with auto-off
+DEVNET-1110 104
+© 2025 Cisco and/or its affiliates. All rights reserved.
+StackPower Efficiency with auto-off
+DEVNET-1110 105
+© 2025 Cisco and/or its affiliates. All rights reserved.
+What can we do with Power Telemetry
+DEVNET-1110 106
+Power Telemetry
+Telegraf
+InfluxDB
+Grafana
+© 2025 Cisco and/or its affiliates. All rights reserved.
+wireless profile power "Off Work Hours"
+0 radio 6ghz state shutdown
+1 radio secondary-5ghz state shutdown
+2 usb 0 state disable
+3 radio 5ghz state shutdown
+wireless profile calender-profile name "Off Work 5PM to Midnight"
+day monday
+day tuesday
+day wednesday
+day thursday
+day friday
+recurrance weekly
+start 17:00:00 end 23:59:59
+wireless profile calender-profile name "Off Work Midnight to 8AM"
+day monday
+day tuesday
+day wednesday
+day thursday
+day friday
+recurrance weekly
+start 00:00:00 end 08:00:00
+ap profile default-ap-profile
+calendar-profile "Workday 5pm to Midnight"
+action power-saving-mode power-profile "Off Work Hours"
+calendar-profile "Workday Midnight to 8am"
+action power-saving-mode power-profile "Off Work Hours"
+Catalyst 9800 WLC Calendar Template scheduling
+DEVNET-1110 107
+To enable power save mode on Cisco Catalyst Access Points
+https://github.com/jeremycohoe/c9800-ap-power-save/
+© 2025 Cisco and/or its affiliates. All rights reserved. DEVNET-1110 108
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Monitoring & Automation Impact
+DEVNET-1110 109
+*based on use case and data presented in demos
+Up to 25% of Energy usage reduction on POE 
+switchports with IOT endpoints turned off ~ 9hrs/Day
+Minimum of 12% Energy usage reduction for controllerbased Cisco Catalyst Access Points
+100 % Visibility on POE Power Consumption
+Device Optimization
+How can I troubleshoot 
+and manage image 
+upgrades for all 5000 
+new switches reliably, 
+efficiently and at scale?
+Livetools: YANG support for 
+common networking 
+operations
+1. MTR
+2. Ping
+3. Throughput
+4. Traceroute
+5. Wake-On-LAN
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco-IOS-XE-livetools: Ping, Traceroute, MTR, etc
+DEVNET-1110 112
+1. MTR
+2. Ping
+3. Throughput
+4. Traceroute
+5. Wake-On-LAN
+• 5 common network management tasks including ping and traceroute are now available through the YANG 
+API (mtr, ping, tracerout, throughput, WOL)
+• They are called from the “RPC” model with variable inputs like IP address, etc
+• A “JobID” is returned to programmatically retrieve the results 
+• The Results are available by querying the “oper” model 
+These “live tools” enable additional programmatic network connectivity troubleshooting and validation
+© 2025 Cisco and/or its affiliates. All rights reserved.
+RPC TO EXEC PING
+ 
+ 
+ 5 
+ vlan311 
+ 64.102.6.247 
+ 
+ 
+RPC TO GET PING RESULTS
+ 
+ 
+ 
+ 
+ 
+ 1 
+ 
+ 
+ 
+ 
+ 
+RESPONSE FROM API
+ 
+ 
+ 1 
+ 
+ net-inst-default 
+ 
+ vlan311 
+ 64.102.6.247 
+ 
+ 
+ 2024-09-11T23:34:01.976+00:00 
+ 2024-09-11T23:34:02.348+00:00 
+ job-completed 
+ 
+ ip-ping-no-err 
+ 
+ 
+ 1 
+ echo-success 
+ 75 
+ 
+ 
+ 2 
+ echo-success 
+ 74 
+ 
+Ping RPC
+DEVNET-1110 113
+The ping RPC measures the network latency in milliseconds to the specified IP or hostname
+Resources
+TECOPS-2314
+Automating All Things 
+YANG, All the time -
+Programmability and 
+Automation 101 with 
+Cisco IOS XE
+Cisco Live US Programmability Learning Map
+Sunday—8th Monday—9th Tuesday—10th Wednesday—11th Thursday—12th
+9:00A
+DEVNET-1110
+Modern approaches for 
+IOS XE network device 
+management on Cat9k
+BRKDEV-2017
+gRPC, gNMI, gNOI... Oh 
+My! An Enterprise 
+Network Automation 
+Journey
+BRKOPS-2223
+Network of the Future is 
+Here - Let's Automate 
+your IPv6 deployment 
+with Python!
+BRKOPS-2256 
+Exploring Practical 
+AIOps Use Cases for 
+Enterprise Networks 
+with Splunk
+BRKENS-2604
+Atomic Config Replace 
+with Cisco Catalyst 
+9000
+BRKOPS-1401
+Cisco IOS XE: 
+Telemetry, Automation, 
+and YANG—Oh My!
+CISCOU-1059
+Observability at TorIX: 
+custom telemetry 
+solutions on next-gen 
+campus switching
+10-11:30
+1-2PM
+3:30-5PM
+11:30-1:15
+1:30-2:30
+2-3:30
+4-4:30PM
+Walk-in labs (open Monday-Thursday)
+✓ Efficiently monitoring device statistics in real-time using gRPC Dial-out with IOS XE [LABPRG2004]
+✓ Explore and test YANG models for model driven telemetry on IOS XE with Cisco’s YANG Suite 
+[LABOPS-2000]
+✓ Hands-On Lab: Monitoring Cisco IOS-XE Devices with RESTCONF [LABDEV-2001]
+https://blogs.cisco.com/developer/cisco-ios-xe-automation-clus25
+TECENS-2620
+Catalyst 9000 Switching 
+Architecture and Software 
+Innovations
+TECARC-2446
+BGP EPVN in Enterprise 
+Campus with Catalyst 9000 
+Switching Platforms
+BRKENS-2092
+BGP EVPN in Enterprise 
+Campuses with Catalyst 
+9000 Series Switches
+BRKENS-2608
+Future-proofing Campus 
+Switching for WiFi7
+Cisco Live US Catalyst 9000 Learning Map
+BRKARC-2092
+Unlocking the Automation 
+Power in Catalyst Center for 
+Wired and Wireless 
+Networks
+BRKENS-2609
+Deploy Cisco Catalyst Center 
+with Rest-API's
+LTRARC-3001
+Mastering Catalyst 9000 
+Switches: Architectural 
+Insights and Troubleshooting 
+Strategies
+BRKENS-1402
+Deploying Cisco Catalyst 
+Center with CICD
+BRKENS-2603
+Catalyst Switching enabled 
+Smart Buildings : Beyond 
+PoE Connectivity
+BRKARC-2099
+Catalyst 9000 Series 
+Switching Family: Core and 
+Distribution
+BRKARC-2039
+Cisco Catalyst 9000 
+Switching QoS with Silicon 
+BRKENS-2652 One ASICs Deep Dive 
+Connecting Beyond Fabric: 
+Catalyst 9000 BGP EVPN 
+Handoff Scenarios
+BRKENS-2099
+Innovations on Cisco 
+Campus Switching for 
+Sustainability and Energy 
+Management
+BRKENS-2095
+Designing Highly Available 
+Networks using Catalyst 
+9000 Series Switches
+LTRENS-2429
+AI/ML in Cisco Catalyst 
+Center: Transforming 
+Network Operations! 
+BRKENS-2094
+Media & Time Sensitive 
+Networking with C9K Switches: 
+Converging Time Sensitive 
+Applications & Devices onto 
+Ethernet
+Sunday—8th Monday—9th Tuesday—10th Wednesday—11th Thursday—12th
+2:00PM
+9:00AM
+4:00PM
+9:30AM
+11:00AM
+8:00AM
+11:00AM
+8:00AM 3:00PM
+4:00PM
+10:30AM
+BRKENS-2655 9:30AM
+Catalyst Center Network 
+Operations Essentials using 
+UI and APIs
+1:30PM
+BRKARC-2098
+Open-Source GenAI Bot for 
+Catalyst Center
+BRKARC-1012
+Investment Protection with 
+Catalyst 9000 Series 
+Switching & Wireless: A 
+Competitive Edge
+2:30PM
+BRKENS-1500
+Introduction to Campus 
+Network Design and 
+Multilayer Architectures
+8:00AM
+BRKENS-2604
+Atomic Config Replace with 
+Cisco Catalyst 9000
+1:00PM
+2:30PM
+8:00AM
+TECENS-2680
+Cisco Catalyst 9000 
+Switching Family 
+Architecture
+2:00PM
+11:00AM 4:00PM
+BRKENS-2610
+Catalyst Center Network 
+Operations Essentials using 
+UI and APIs
+10:30AM
+CIUG-1109
+Catalyst 9000 Switching 
+Innovations & Roadmap
+10:30AM
+LTRENS-2256
+Cisco Catalyst Switching 
+Innovations Lab
+1:00PM
+BRKENS-2500
+Advanced Campus Network 
+Design: Multilayer 
+Architectures and Next-Gen 
+Protocols
+1:30PM
+BRKARC-2668
+Campus Switching 
+Architecture for Future 
+Proofed Workspaces
+3:30PM
+10:30AM
+BU-led sessions
+© 2025 Cisco and/or its affiliates. All rights reserved.
+-
+#CiscoLiveAPJC © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+BU-led sessions
+TECENS-2820
+Cisco Software-Defined 
+Access LISP: Architecture 
+Overview
+TECENS-2850
+Security in Enterprise - A 
+cross domain security primer 
+across LAN, wLAN and WAN
+LTRENS-3751
+SD-Access as Code with 
+Cisco Catalyst Center and 
+ISE Automation
+Cisco Live US SD-Access Fabric Learning Map
+BRKENS-2804
+The Power of Cisco SDAccess LISP Fabric: 
+Simplified Deployment to 
+Advanced Use Cases - Part 
+2
+IBOENS-2828
+Network Quest: Exploring 
+Campus Fabrics and Secure 
+Segmentation
+BRKENS-1805
+SD-Access in Action: 
+Trusted Outcomes Across 
+Education and FinanceFeaturing UC Riverside & 
+CIBC Bank
+BRKENS-2700
+Fabric Networking in the 
+Campus: What's the fuss and 
+what are the choices?
+BRKENS-1804
+The Power of Cisco SDAccess LISP Fabric: 
+Simplified Deployment to 
+Advanced Use Cases - Part 
+1
+IBOENS-1100
+Cisco Catalyst Center and 
+SD-Access Design 
+Fundamentals
+BRKENS-2824
+Deploying Your First Cisco 
+SD-Access Project
+BRKENS-2650
+Designing and Deploying Cisco 
+SD-Access with BGP EVPN
+Sunday—8th Monday—9th Tuesday—10th Wednesday—11th Thursday—12th
+BU-led sessions
+2:00PM
+9:00AM
+2:30PM
+3:30PM
+11:00AM
+4:00PM
+2:00PM 8:30AM
+8:30AM
+BRKENS-3834
+1 to 100: Master All Steps of 
+Automated and Seamless 
+Deployment, Integration, and 
+Migration of Large SDA and SDWAN Networks
+BRKENS-2810
+Cisco Software-Defined 
+Access LISP Solution 
+Fundamentals
+10:00AM
+BRKENS-1851
+Zero Trust: Secure the 
+Workplace with Cisco 
+Software-Defined Access
+4:00PM
+LTRENS-2509 1:00PM
+Mastering Cisco SD-Access: 
+LISP Pub/Sub and its 
+Benefits Made Simple 
+4:30PM
+BRKENS-2816
+Cisco SD-Access Transit: 
+Advanced Design Principles
+10:30AM
+IBOENS-2826
+Cisco SD-Access Design 
+and Deployment Best 
+Practices
+10:30AM
+BRKENS-2836
+Endpoint profiling and 
+segmentation using AI 
+endpoint Analytics and Cyber 
+Vision for next generation SD 
+Access manufacturing plants
+10:30AM
+BRKENS-1806
+Transforming Enterprise 
+Networks with Cisco SDAccess: Real-World 
+Strategies from CDW
+1:00PM
+BRKENS-3826
+Advanced LISP SD-Access 
+Forwarding Architecture
+3:30PM
+10:30AM
+9:00AM
+BRKENS-3810
+How to Adopt Zero Trust using 
+SD-Access and Default-Deny 
+without Tears
+2:30PM
+© 2025 Cisco and/or its affiliates. All rights reserved.
+11:30 AM - 1:15 PM
+DEVNET-1110
+Modern approaches for 
+IOS XE network device 
+management on Cat9k
+1:30 PM – 2:30 PM
+BRKDEV-2017
+gRPC, gNMI, gNOI... Oh 
+My! An Enterprise 
+Network Automation 
+Journey
+2:00 PM – 3:30 PM
+BRKOPS-2223
+Network of the Future is 
+Here - Let's Automate 
+your IPv6 deployment 
+with Python!
+1:00 PM – 2:00 PM
+BRKENS-2604
+Atomic Config Replace 
+with Cisco Catalyst 9000
+3:30 PM – 5:00 PM
+BRKOPS-1401
+Cisco IOS XE: 
+Telemetry, Automation, 
+and YANG—Oh My!
+Cisco Catalyst Programmability Sessions 
+at Cisco Live San Diego 2025
+DEVNET-1110 119
+Sunday June 8 Monday June 9 Tuesday June 10 May 2017 Wednesday June 11 June 2017
+Session Levels:
+Beginner
+Intermediate
+9:00 AM – 1:00 PM
+TECOPS-2314
+Automating All Things 
+YANG, All the time -
+Programmability and 
+Automation 101 with 
+Cisco IOS XE
+4:00 PM - 4:30 PM
+CISCOU-1059
+Observability at TorIX: 
+custom telemetry 
+solutions on next-gen 
+campus switching
+Walk-in labs (open Monday-Thursday)!
+✓ Efficiently monitoring device statistics in real-time 
+using gRPC Dial-out with IOS XE [LABPRG-2004]
+✓ Explore and test YANG models for model driven 
+telemetry on IOS XE with Cisco’s YANG Suite 
+[LABOPS-2000]
+✓ Hands-On Lab: Monitoring Cisco IOS-XE Devices 
+with RESTCONF [LABDEV-2001]
+https://blogs.cisco.com/developer/cisco-ios-xe-automation-clus25
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Programmability Website
+DEVNET-1110 120
+The one-stop-shop for Cisco IOS XE Programmability resources including videos, white papers, labs and more!
+https://developer.cisco.com/iosxe/
+• Community Forum
+• IOS XE FAQ
+• White Papers
+• Code Exchange
+• IOS XE Docs & Guide
+• Learning Tracks and Labs
+• Sandboxes
+• … and more !
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco YANG Suite
+DEVNET-1110 121
+YANG API Testing and Validation Environment
+Construct and test YANG based APIs over 
+NETCONF, RESTCONF, gRPC and gNMI
+IOS XE / IOS XR / NX OS platforms developer.cisco.com/yangsuite
+github.com/CiscoDevNet/yangsuite
+On-Demand Learning Lab with YANG Suite in Docker 
+https://developer.cisco.com/learning/labs/intro-yangsuite/
+© 2025 Cisco and/or its affiliates. All rights reserved.
+API White Paper
+DEVNET-1110 122
+Website: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-catalyst-programmability-automation-wp.html
+PDF: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-catalyst-programmability-automation-wp.pdf
+Webinar with live demos & examples: https://www.youtube.com/watch?v=LdcK5PnPu2I
+http://cs.co/apiwp
+http://cs.co/apiwppdf
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Model Drive Telemetry (MDT) White Paper
+DEVNET-1110 123
+View online: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/model-driven-telemetry-wp.html
+View as PDF: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/model-driven-telemetry-wp.pdf
+PDF
+Website
+The Model Driven Telemetry White Paper includes examples, use cases and tooling related to telemetry. 
+This paper is now available online and in PDF form!
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Use Cases:
+EVPN:
+Ansible with CLI deployment of EVPN solutions
+EVPN management over RESTCONF/YANG with 
+Postman
+Declarative EVPN fabric management with Terraform
+Model Driven Telemetry
+Telemetry configuration with CLI and YANG Suite
+Collection with TIG_MDT container and tooling
+YANG Programmability
+YANG Suite tooling and integrations to YANG API’s
+Ansible integrations
+Tooling and Integrations
+YANG Suite • NETCONF/RESTCONF/gNMI API • Ansible integration • NETCONF/gNMI Dial-In Telemetry • gRPC Dial-Out Telemetry receiver
+Telemetry • TIG stack in Docker • Grafana dashboard for device health
+Postman / RESTCONF • EVPN fabric API calls
+Terraform/RESTCONF • Declarative EVPN fabric management
+Ansible • EVPN solution enablement using CLI
+dCloud Programmability
+DEVNET-1110 124
+VLAN1 
+c9k-spine
+IP: 198.18.1.21
+developer / 
+C1sco12345
+c9k-leaf1
+IP: 198.18.1.31
+developer / 
+C1sco12345
+c9k-leaf2
+IP: 198.18.1.32
+developer / 
+C1sco12345
+c9kvdd-1 - unconfigured
+c9kvdd-7 - unconfigured
+Ubuntu VM Details:
+Syslog receiver from all switches
+TFTP config backup
+See slide 
+Windows VM Details
+VS Code
+Terraform @ folder 
+Ansible @ folder 
+Chrome browser
+YANG Suite, Grafana
+Bash/PS/Cmd shells
+SSH into C9K or Ubuntu
+Postman
+Workspace for EVPN
+C9K VM’s
+https://dcloud.cisco.com
+“Cisco Catalyst 9000 IOS XE Programmability & Automation Lab v1”
+https://dcloud2.cisco.com/demo/catalyst-9000-ios-xe-programmability-automation-
+lab-v1
+© 2025 Cisco and/or its affiliates. All rights reserved.
+DevNet Sandbox – overview for Campus and Enterprise
+DEVNET-1110 125
+1. Reservable Physical: C9200, C9300, C9300X including stacks
+About to go into production April 2025
+Usecases: Application Hosting, Power telemetry, etc
+2. Reservable Virtual: C8KV Router + NX + XR + Ubuntu VM
+Usecases: Enterprise topology, dual-ZTP
+3. Always-On: C9KV
+Usecase: Virtual switch for basic config validation usecases
+DNS: devnetsandboxiosxec9k.cisco.com
+“Launch Sandbox” to get login credentials
+4. Always-On: C8KV
+DNS is devnetsandboxiosxe.cisco.com
+5. Reservable Catalyst Center (Physical & Virtual)
+CML and C9KV, ISE for SDA
+Additional enablement labs:
+1. YANG Suite “Learning Lab 2.0”
+Interactive guide with tool running in Docker container
+“YANG Suite as a service”
+2. dCloud Programmability Lab
+EVPN topology with all programmability features enabled
+https://developer.cisco.com/site/sandbox/
+C9KV user is priv15 
+and has full 
+permissions, there 
+is reset automation 
+for when you break 
+it now too ☺
+© 2025 Cisco and/or its affiliates. All rights reserved.
+C9KV Always-On with reservation
+DEVNET-1110 126
+C9KV Sandbox Capabilities:
+• Cisco IOS XE 17.15.1 Virtual Catalyst 9000 UADP 8 port 
+switch 
+• “Always-On” outside of the Cisco Network DMZ in a 
+colocation on hardware in VMWARE/OVA
+• Accessible with reservation though Cisco’s Developer 
+Enablement platform
+• Reservable by anybody including customers, partners 
+and external
+• Enabled for read-only usecases with SSH/CLI and API: 
+NETCONF/YANG, RESTCONF, gNMI
+• Support for Model-Driven Telemetry and basic 
+configuration changes through the API
+• Supports 40 concurrent sessions
+Sandbox access: https://devnetsandbox.cisco.com/DevNet/catalog/Cat9k-Always-On_cat9k-always-on
+Hostname: devnetsandboxiosxec9k.cisco.com 
+New C9kV Sandbox now available!
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Cisco University (Cisco U) part of L&D
+DEVNET-1110 127
+https://u.cisco.com
+https://u.cisco.com/search/tutorial?query=Story%20DeWeese,%20Jeremy%20Coho,%20not%20berry
+Direct link to Tutorial, requires login to u.cisco.com first:
+1. https://ondemandelearning.cisco.com/apollo-alpha/tc-iosxe-ztp/pages/1
+2. https://ondemandelearning.cisco.com/apollo-alpha/tc-terraform-ios-xe/pages/1
+3. https://ondemandelearning.cisco.com/apollo-alpha/tc-yangsuite-netconf/pages/1
+4. https://ondemandelearning.cisco.com/apollo-alpha/tc-yangsuite-restconf/pages/1
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Earn 100 points per 
+survey completed 
+and compete on the 
+Cisco Live Challenge 
+leaderboard. 
+Level up and earn 
+exclusive prizes!
+Complete your surveys 
+in the Cisco Live 
+mobile app.
+Complete a minimum of 
+4 session surveys and 
+the Overall Event 
+Survey to be entered in 
+a drawing to win 1 of 5 
+full conference passes 
+to Cisco Live 2026. 
+Complete Your Session Evaluations
+DEVNET-1110 128
+© 2025 Cisco and/or its affiliates. All rights reserved.
+Book your one-on-one 
+Meet the Engineer 
+meeting
+Attend the interactive 
+education with DevNet, 
+Capture the Flag, and 
+Walk-in Labs
+Visit the On-Demand 
+Library for more 
+sessions at 
+www.CiscoLive.com/
+on-demand
+Visit the Cisco 
+Showcase for related 
+demos
+Continue your education
+DEVNET-1110 129
+Questions
+Thank you

@@ -1,0 +1,1307 @@
+ot/
+
+|
+
+E1'S
+
+Story DeWeese, Technical Marketing @StoryDeWeese
+
+##### Programmability, Automation Model Driven Telemetry on Cisco IOS XE with a dash of YANG Suite
+
+Agenda © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+Intro to Programmability and Automation
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N
+
+Tooling
+
+Resources
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public 4 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+I just received 5000 routers. How can I onboard them reliably, efficiently and at scale?
+
+Network
+
+Engineer
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+| Pre-boot Execution | | Provisioning | | | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| Environment (iPXE) | | Automation | | | | |
+| | | | Device | | | |
+| | | | Onboarding | Nice! All 5000 routers are | | |
+| RFC8572 Secure Zero | | | | | | |
+| | | | | onboarded using Secure | | |
+| Touch Provisioning ZTP | | | | Zero Touch Provisioning | | |
+
+Day 0
+
+VM Automation
+
+Day 1
+
+Day N Intent-based Network Infrastructure
+
+Network
+
+Day 2
+
+Engineer
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+Now that the 5000 new routers are onboarded, how can I configure them reliably, efficiently and at scale?
+
+Network
+
+Engineer
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+I can use a tooling such as Ansible or Terraform to configure my 5000 routers at once
+
+Network
+
+Engineer
+
+Model Driven Programmability
+
+Network Configuration Protocol (NETCONF), RESTCONF, gNMI
+
+YANG “native” Data Models, OpenConfig,
+
+YANG Suite, Terraform, Ansible, pyATS tooling Device Configuration
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+Now that the 5000 new routers are configured, how can I monitor them reliably, efficiently and at scale?
+
+Network
+
+Engineer
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+I’ll use gRPC for Model Driven Telemetry to monitor changes on my device and quickly find any anomalies
+
+Network
+
+Engineer
+
+Model Driven Telemetry
+
+TIG_MDT container + guide
+
+YANG On-Change support gRPC Dial-Out + DNS + mTLS gNMI/NETCONF Dial-In
+
+Device Monitoring
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+How can I update the OS version on all 5000 routers them reliably, efficiently and at scale?
+
+Network
+
+Engineer
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+I’ll update the OS on all 5000 of my routers using scripting and gNOI os.proto
+
+Network
+
+Engineer gNOI cert/os/reset proto
+
+Guest Shell + Python/NETCONF
+
+CentOS 8 Python 3
+
+Application Hosting with Docker “show run” CLI to YANG
+
+Software Image Management
+
+Device Optimization
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+Whew! Now that programmability has me covered, I can focus on the important stuff!
+
+Network
+
+Engineer DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability & Automation Lifecycle
+
+Day 0
+
+Day 1
+
+Day 2
+
+Day N Intent-based Network Infrastructure
+
+Provisioning Automation
+
+Pre-boot Execution Environment (iPXE)
+
+RFC8572 Secure Zero Touch Provisioning ZTP
+
+VM Automation
+
+Device Onboarding
+
+Model Driven Programmability
+
+Network Configuration Protocol (NETCONF), RESTCONF, gNMI
+
+YANG “native” Data Models, OpenConfig,
+
+YANG Suite, Terraform, Ansible, pyATS tooling Device Configuration
+
+gNOI cert/os/reset proto
+
+Guest Shell + Python/NETCONF
+
+CentOS 8 Python 3
+
+Application Hosting with Docker “show run” CLI to YANG
+
+Software Image Management
+
+Device Optimization
+
+Model Driven Telemetry
+
+TIG_MDT container + guide
+
+YANG On-Change support gRPC Dial-Out + DNS + mTLS gNMI/NETCONF Dial-In
+
+Device Monitoring
+
+DEVNET-1468 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public 14 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Model Driven Programmability Interface Comparison
+
+NETCONF RESTCONF gNMI Minimum IOS XE Version 16.6 16.7 16.8 Recommended Version 17.6 17.6 17.7 Default Port 830 443 9339
+
+Operations,,, 
+
+GET, POST, PUT, PATCH, DELETE
+
+GET, SET, SUBSCRIBE
+
+Encoding XML XML or JSON RFC7951 JSON_IETF
+
+Security SSH + PKI certificate or password
+
+HTTPS user/pass TLS certificate with user authentication
+
+Transport Protocol SSH HTTPS HTTP/2 
+Tooling YANG Suite, ncclient, 
+Netconf-console 
+
+YANG Suite*, Postman, python
+
+YANG Suite*, gnmic, gnmi_cli
+
+Content YANG YANG YANG + Protobuf
+
+Network architecture, security posture and policy, YANG data modules, tools and language preferences are some considerations when leveraging the various MDP interfaces
+
+## YANG Data Models
+
+### NETCONF RESTCONF gNMI gRPC
+
+Device Features
+
+Interface BGP QoS ACL …
+
+SNMP
+
+OpenConfig Cisco Native
+
+Configuration and Operation
+
+Intent-based Network Infrastructure
+
+The NETCONF, RETCONF, gNMI and gRPC are programmatic interfaces that provide additional methods for interfacing with the IOS XE device – Just like the CLI, SNMP, and
+
+WebUI is used for configuration changes and operational metrics so can the programmatic interfaces of NETCONF, RESTCONF, gNMI, and gRPC.
+
+##### IOS XE Programmability and Telemetry “Stack”
+
+SNMP
+
+YANG data models define the data that is available for configuration and streaming telemetry
+
+WebUI
+
+IOS XE - YANG Model Coverage https://github.com/YangModels/yang/tree/master/vendor/cisco/xe
+
+Model Driven Programmability
+
+Model Driven Telemetry
+
+Day
+
+O
+
+1. When an IOS XE device boots and no configuration is present, the device will issue a DHCP request on the management port and on the front panel port.
+
+2. If the DHCP response contains option 67 then ZTP is initiated and the device will retrieve and execute the python script from within the Guest Shell
+
+3. Guest Shell is started and networking is automatically configured
+
+Intent-based NetworkInfrastructure
+
+Guest Shell (CentOS 8 )
+
+IOS XE
+
+Python / YANG / CLI / EEM APIs
+
+##### Day 0 - Classic ZTP Overview
+
+https://www.youtube.com/watch?v=EAXnftG6odg https://blogs.cisco.com/developer/device-provisioning-with-ios-xe-zero-touch-provisioning https://devnetsandbox.cisco.com/RM/Diagram/Index/f2e2c0ad-844f-4a73-8085-00b5b28347a1?diagramType=Topology Secure ZTP blog https://blogs.cisco.com/developer/secureztp01
+
+The Day 0 ZTP features are used to automatically configure and provision network devices
+
+##### ZTP Overview
+
+1. When an IOS XE device boots and no configuration is present, the device will issue a DHCP request on the management port and on the front panel port.
+
+2. If the DHCP response contains option 67 then ZTP is initiated and the device will retrieve and execute the python script from within the Guest Shell
+
+3. Guest Shell is started and networking 
+is automatically configured 
+https://www.youtube.com/watch?v=EAXnftG6odg 
+https://blogs.cisco.com/developer/device-provisioning-with-ios-xe-zero-touch-provisioning 
+
+Is option 43 (DNAC PNP) or 143 (Secure ZTP) configured?
+
+Is options 67 (Classic ZTP) or 150 (TFTP list) configured?
+
+Use Legacy DHCP auto-install with TFTP broadcast
+
+Use Classic Option
+
+Use Secure Option (preferred)
+
+##### Day 0 device onboarding workflow
+
+Day 0 Workflow: 
+1. Secure options are preferred: 43 
+(DNAC PNP) and 143 (Secure ZTP) 
+If unsuccessful, attempt secure 
+option for a total of 4 retries before 
+moving to the next option 
+2. Classic ZTP using options 67 or 150 
+3. Legacy DHCP auto-install with TFTP 
+broadcast 
+
+Q. What happens when multiple Day 0 DHCP options are presented to the device?
+
+A. 43/143 -> 67/150 -> TFTP Broadcast If 43/143 fails for any reason, then 67/150 will be tried
+
+##### RFC8572 Secure ZTP
+
+Some security requirements for classic ZTP are resolved using Secure ZTP:
+
+• Management system needs to validate the device • Device needs to validate the server • Device must validate the data is what server sent
+
+RFC details: https://www.rfc-editor.org/rfc/rfc8572.html
+
+1. Conveyed Information: used to encode the redirect information and onboarding information (switch config)
+
+2. Ownership Certificate: used by a device to verify the signature over the conveyed information
+
+3. Ownership Voucher: used to verify a device owner as defined by the manufacturer (from the MASA)
+
+Secure Zero Touch Provisioning
+
+Device
+
+Turn on
+
+DHCP Server
+
+Bootstrapping (RESTCONF) Server
+
+RFC8572 (2019)
+
+DHCP Discovery 
+Option 143 (136), URL List 
+TLS Handshake; SUDI Client Certificate 
+Server Certificate 
+
+Validate client using SUDI
+
+get- bootstrapping- data using YANG- modeled RPC POST Request
+
+Bootstrapping Artifacts:
+
+• Ownership Voucher 
+• Owner Certificate 
+• Conveyed Information 
+
+Guestshell
+
+Device Trust Anchor
+
+Ownership Voucher (RFC 8366)
+
+Ownership Certificate
+
+Conveyed 
+Information 
+Encoded Redirect Traffic 
+and Onboarding 
+Information 
+
+Validate Server
+
+Configuration Scripts
+
+Update Image Information
+
+NETCONF Configuration
+
+As part of the SZTP RFC, the device supports image upgrade as part of the conveyed information
+
+17.11
+
+Switching
+
+Classic Zero Touch Provisioning Secure Zero Touch Provisioning
+
+##### Classic vs Secure ZTP Example Output
+
+Classic ZTP Secure ZTP
+
+Acquired IPv4 address 10.1.1.157 on Interface Vlan1
+
+Acquired IPv4 address 192.168.1.61 on Interface GigabitEthernet0/0
+
+Received following DHCPv4 options:
+
+Received following DHCPv4 options:
+
+domain-name : ios-xe-programmability-lab.cisco.com bootstrap-server-list : https://192.168.1.10:11601
+
+| bootfile | : http://10.1.1.3/ztp-simple.py | |
+| --- | --- | --- |
+| dns-server-ip | : 128.107.212.175 | |
+| si-addr | : 10.1.1.3 | |
+
+See additional info here: https://github.com/jeremycohoe/IOSXE-Zero-Touch-Provisioning/blob/master/logs/pod08-xelab-vlan1.txt
+
+DEVNET-1468 23 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Use Case: Image Upgrade from Conveyed Info
+
+24 {
+
+"ietf-sztp-conveyed-info:onboarding-information" : { "boot-image" : { "os-name" : "VendorOS", "os-version" : "17.2R1.6", "download-uri" : [ https://example.com/path/to/image/file ], "image-verification" : [ {
+
+"hash-algorithm" : "ietf-sztp-conveyed-info:sha-256", "hash-value" : "ba:ec:cf:a5:67:82:b4:10:77:c6:67:a6:22:ab:\ 7d:50:04:a7:8b:8f:0e:db:02:8b:f4:75:55:fb:c1:13:b2:33" }
+
+]
+
+}, "configuration-handling" : "merge", "pre-configuration-script" : "base64encodedvalue==", "configuration" : "base64encodedvalue==", "post-configuration-script" : "base64encodedvalue=="
+
+} }
+
+Day
+
+1
+
+##### Build NETCONF XML Payload to SET Hostname
+
+##### Demo: Generate Python from NETCONF
+
+Access YANG Suite > Protocols > NETCONF
+
+Select YANG model then Build RPC payload
+
+Select Replays
+
+Select Generate Python script
+
+##### NETCONF + Ansible
+
+Similar to the “Generate Python” functionality, a new functionality generates YAML formatted for Ansible.
+
+Requirements
+
+1. Install Ansible
+
+2. Install NETCONF collection: ansible-galaxy collection install NETCONF
+
+- name : conf-host hosts: c9300 connection: netconf gather_facts: no
+
+tasks: - name: hostname-conf netconf_config: xml: | c9300-pod29 
+
+##### NETCONF + Ansible Update Interface Description Demo
+
+##### YANG Suite RESTCONF Demo
+
+##### CLI to YANG
+
+show run | format netconf-xml show run | format restconf-json
+
+This new CLI addition to “show run | format” brings additional visibility into the YANG modelled configuration, either for NETCONF with XML or JSON with RESTCONF Easily convert CLI into YANG to re-use in tooling, scripts, and automation and orchestration systems
+
+Requires netconf-yang Data Model Interfaces to be enabled CLIs with corresponding native YANG and modeled in show run are returned
+
+31
+
+Day
+
+2
+
+Dial In: Collector establishes a connection to the device then subscribes to telemetry (pub/sub)
+
+Dial Out: Telemetry is pushed from the device to the collector based off configuration (push)
+
+##### Model Driven Telemetry Interfaces
+
+XML, JSON, proto and kvGPB encoding
+
+Consistent YANG data models between interfaces
+
+On-change event and time-based publication options
+
+Intent-based Network Infrastructure
+
+Publication / Subscription © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### IOS XE Model Driven Telemetry
+
+Cisco IOS XE
+
+Collector/Receiver Decodes to text
+
+Storage Time Series Database
+
+Monitoring and Visualizations gRPC Dial-Out/Configured
+
+CLI
+
+…or with…
+
+gNMI Dial-In/Dynamic NETCONF Dial-In
+
+https://hub.docker.com/r/jeremycohoe/tig_mdt https://github.com/jeremycohoe/cisco-ios-xe-mdt https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/179/b_179_programmability_cg/m_179_prog_ietf_telemetry.html
+
+YANG
+
+##### Updated TIG_MDT container now available!
+
+Updated April 2023
+
+Upgrade coming to Telegraf, Influx, and Grafana Model Driven Telemetry (TIG_MDT) Docker container Making it easier to consume telemetry in production
+
+Upgraded Telegraf, InlfuxDB, and Grafana tools Additional dashboards for Device Health, Wireless Client, Wireless AP, RF etc Examples for device CLI configuration for telemetry Details of scale and data storage requirements
+
+docker pull jeremycohoe/tig_mdt docker run -ti -p 3000:3000 -p 57500:57500 jeremycohoe/tig_mdt
+
+| | Collector/Receiver |
+| --- | --- |
+| | Decodes to text |
+| | Storage |
+| | Time Series Database |
+| | Monitoring |
+| | and Visualizations |
+
+https://hub.docker.com/r/jeremycohoe/tig_mdt https://github.com/jeremycohoe/cisco-ios-xe-mdt https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/179/b_179_programmability_cg/m_179_prog_ietf_telemetry.html
+
+© 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Telemetry Quick Start with Docker
+
+1. Download and start the Docker container from https://hub.docker.com/r/jeremycohoe/tig_mdt $ docker pull jeremycohoe/tig_mdt $ docker run -dit -p 3000:3000 -p 57500:57500 tig_mdt /start.sh
+
+2. Configure the IOS XE device to send telemetry https://github.com/jeremycohoe/cisco-ios-xe-mdt
+
+3. Access the Grafana interface on port 3000
+
+#### Cisco Telemetry Data Broker (Telegraf)
+
+• Cisco Secure Network Analytics (Stealthwatch) UDP Director (UDPD) replicates UDP traffic to multiple destinations. 
+• Cisco Telemetry Broker 
+• Builds upon UDPD 
+• Optimizes telemetry pipelines for the hybrid cloud 
+• Simplifies the consumption of telemetry data for customers’ business-critical tools by brokering hybrid cloud data, filtering unneeded data, and transforming data to a usable format 
+
+https://cs.co/telemetrybroker aka https://www.cisco.com/c/en/us/products/security/telemetry-broker/index.html https://blogs.cisco.com/security/taking-full-control-of-your-telemetry-with-the-intelligent-telemetry-plane
+
+Cisco Telemetry Broker provides many benefits include brokering, filtering, and transforming data. It provides the ability to replicate telemetry data.
+
+##### Model Driven Telemetry Interface Comparison
+
+NETCONF gRPC (Dial-Out) gNMI 
+Minimum IOS XE Version 16.6 16.10 Dial-In: 16.12 
+over gRPC tunnel: 17.11 
+Recommended Version 17.9 17.9 Dial-In: 17.9 
+over gRPC tunnel 17.11 
+
+Telemetry Direction Dial-In, IOS XE is server
+
+Dial-Out IOS XE is client
+
+Dial-In IOS XE is server
+
+Dial-Out gRPC Tunnel
+
+Configuration Dynamic per session
+
+Static per configuration
+
+Dynamic 
+per session 
+Telemetry Collector Client Server Client 
+Encoding XML KV GPB JSON_IETF + PROTO 
+Security SSH + PKI 
+certificate or 
+password 
+
+mTLS or plain-text mTLS certificates mTLS cert only or mTLS cert + user/pass authentication
+
+Transport Protocol SSH HTTP2 HTTP2 Data Models YANG YANG YANG
+
+Network architecture, security posture and policy, YANG data modules, tools and language preferences, and standards, and software version, are some considerations when leveraging the various MDT interfaces
+
+Publication options
+
+Feature Model “Periodic” Notifications Time based publication Minimum interval 100 centiseconds (1s)
+
+Feature Model “On-Change” Notifications Event Notifications (failed login, optic fault, etc) State and Configuration
+
+OpenConfig YANG with GNXI, not NETCONF
+
+On-Change Periodic t t t t t t t t t t t t t t
+
+Model Driven Telemetry
+
+gNOI – gNMI / gRPC Network Operations Interface 1. gRPC Network Operations Interface, or gNOI, is a set of gRPC-based microservices, used for executing operational commands on network devices 2. gNOI operations are executed against the gNMI API interface 3. gNOI is defined and implemented on a per proto basis 4. There are many protos defined - some are more mature and evolve and different pace
+
+Protobuf RPC Use Related CLI Releas e Cert.proto TLS Certificate management crypto pki … 17.3
+
+| Cert.proto | TLS Certificate management | crypto pki | … 17.3 |
+| --- | --- | --- | --- |
+| Os.proto | Network Operating System management | install add file … | 17.5 |
+| Reset.proto | Factory Reset and wipe | write erase … | 17.7 |
+
+File.proto Not implemented copy, delete N/A
+
+System.proto Not implemented reload, set
+
+N/A boot
+
+https://github.com/openconfig/gnoi
+
+DEVNET-1468 40 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2020 Cisco and/or its affiliates. All rights reserved. Cisco Confidential 1 3
+
+CPU impact multiple SNMP pollers
+
+1 . Baseline CPU @ 8 % 2 . Add 1 SNMP CPU @ 14% +6 3 . Add 2 nd SNMP CPU @ 18% +4 4 . Add 3 rd SNMP CPU @ 22% +4
+
+1 .
+
+2 .
+
+3 .
+
+4 .
+
+SNMP collection configuration
+
+Telegraf process, or: $ snmpwalk -v 1 -c EN-TME-Cisco123 128.107.223.252 1.3.6.1.2.1.2.2 © 2020 Cisco and/or its affiliates. All rights reserved. Cisco Confidential 1 2
+
+CPU impact with multiple gRPC receivers
+
+1 . No Interface collection, CPU @ 1% 2 . Add gRPC 1 receiver, CPU @ 3 % +2 3 . Add 2 nd gRPC receiver, CPU @ 5 % +2 4 . Add 3 rd gRPC receiver, CPU @ 8 % +3 telemetry ietf subscription 1000 encoding encode-kvgpb filter xpath /interfaces-ios-xe-oper:interfaces/interface source-address 128.107.223.252 stream yang-push update-policy periodic 500 receiver ip address 128.107.223.248 57500 protocol grpc-tcp telemetry ietf subscription 1001 encoding encode-kvgpb filter xpath /interfaces-ios-xe-oper:interfaces/interface source-address 128.107.223.252 stream yang-push update-policy periodic 500 receiver ip address 128.107.223.210 57500 protocol grpc-tcp telemetry ietf subscription 1002 encoding encode-kvgpb filter xpath /interfaces-ios-xe-oper:interfaces/interface source-address 128.107.223.252 stream yang-push update-policy periodic 500 receiver ip address 128.107.223.230 57500 protocol grpc-tcp
+
+1 .
+
+2 .
+
+3 .
+
+4 .
+
+gRPC configuration
+
+Testbed:
+
+##### Migrating from SNMP to gRPC Dial-Out
+
+##### Telemetry
+
+What is the expected increase in CPU/Memory when using the gRPC Dial-Out telemetry interface, compared to SNMP ?
+
+gRPC adds 2% for each telemetry collector
+
+SNMP adds 6% and an additional 4% for each collector
+
+Spirent 48 port traffic generator
+
+C9300-48
+
+Ubuntu Linux VM
+
+Telegraf Tooling
+
+SNMP + gRPC
+
+Interface CPU Impact
+
+PCAP file size/data size (MB)
+
+Data byte Rate
+
+Data bit rate
+
+Average Packet Rate (sec)
+
+Average Packet Size (bytes) gNMI +3% 23 MB 6 kBps 53 kbps 5 1180 gRPC +3% 69 MB 19 kBps 155 kbps 58 333 NETCONF +2% 83 MB 23 kBps 185 kbps 29 780 RESTCONF +4% 200 MB 35 kBps 281 kbps 37 945 SNMP * +6% 120 / 87 24 kBps 197 kbps 90 273
+
+Model Driven Telemetry: usage comparison 60-minute collection sample with 60-second update interval
+
+NETCONF gNMI gRPC
+
+This demonstrates that even when SNMP is only measuring Interfaces the load is still significantly higher than YANG which is measuring significantly more YANG data
+
+17 xpas collected at 60 second update interval 
+/arp-ios-xe-oper:arp-data 
+/cdp-ios-xe-oper:cdp-neighbor-details 
+/environment-ios-xe-oper:environment-sensors 
+/if:interfaces-state 
+/interfaces-ios-xe-oper:interfaces/interface 
+/ios:native 
+/lldp-ios-xe-oper:lldp-entries 
+/matm-ios-xe-oper:matm-oper-data 
+/mdt-oper:mdt-oper-data/mdt-subscriptions 
+/memory-ios-xe-oper:memory-statistics/memory-statistic 
+/oc-if:interfaces/interface/state/counters 
+/oc-platform:components 
+/oc-sys:system 
+/platform-ios-xe-oper:components 
+/poe-ios-xe-oper:poe-oper-data/poe-switch 
+/process-cpu-ios-xe-oper:cpu-usage/cpu-utilization 
+/process-memory-ios-xe-oper:memory-usage-processes 
++ Device-hardware-oper + Switch-stack-oper + more ? 
+
+Day
+
+N
+
+##### gNOI – gRPC Network Operations Interface
+
+1. gRPC Network Operations Interface, or gNOI, is a set of gRPC-based microservices, used for 
+executing operational commands on network devices 
+2. gNOI operations are executed against the gNMI API interface 
+3. gNOI is defined and implemented on a per proto basis 
+4. There are many protos defined - some are more mature and evolve and different pace 
+
+Protobuf RPC Use Related CLI Releas e Cert.proto TLS Certificate management crypto pki … 17.3
+
+| Cert.proto | TLS Certificate management | crypto pki | … 17.3 |
+| --- | --- | --- | --- |
+| Os.proto | Network Operating System management | install add file … | 17.5 |
+| Reset.proto | Factory Reset and wipe | write erase … | 17.7 |
+
+File.proto Not implemented copy, delete N/A
+
+System.proto Not implemented reload, set
+
+N/A boot
+
+https://github.com/openconfig/gnoi
+
+DEVNET-1468 44 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public gNOI cert.proto Certificate Management Service
+
+##### gNOI cert.proto – “Certificate Management API”
+
+Described at https://github.com/openconfig/gnoi/blob/master/cert/cert.proto “This file defines the gNOI API to be used for certificate installation and rotation”
+
+gRPC Network Operations Interface (gNOI) defines a set of gRPC-based microservices for executing operational commands on network devices.
+
+The Certificate Management Service primarily exports two main RPCs, Install and Rotate, that are used for the installation of new certificates, and rotation of existing certificates on a device
+
+Supported operations are provision, install, rotate, revoke, get, and check
+
+17.3
+
+Tooling is used to install the certificates onto the network device This can be used instead of “crypto pki” CLI or “Cisco-IOS-XE-crypto-RPC.YANG” TLS
+
+### DEVNET-1468 46 gNOI OS.proto Operating System API
+
+St
+
+e
+
+oaion:
+
+=
+
+8
+
+€9300#show
+
+run
+
+|
+
+i
+
+gnmi
+
+€9300#show
+
+run
+
+|
+
+i
+
+gnxi
+
+€9300#show
+
+crypto
+
+pki
+
+trustpoints
+
+|
+
+i
+
+Tr
+
+Trustpoint
+
+SLA-TrustPoint:
+
+Trustpoint
+
+TP-self-signed-2903776758:
+
+Trustpoint
+
+CISCO_TDEVID_SPDI_LEGACY:
+
+Trustpoint
+
+CISCO_IDEVID_SUDI_LEGACYQ:
+
+Trustpoint
+
+CISCO_IDEVID_SUDL:
+
+Trustpoint
+
+CISCO_IDEVID_SUDIO:
+
+9300#
+
+93004
+
+auto@automation:~/gnmi_ss1$
+
+[]
+
+gNOI os.proto – Operating System API gNOI defines a set of gRPC-based microservices for executing operational commands on network devices. OS Install, Activate, and Verification are defined and addressed here: https://github.com/openconfig/gnoi/blob/master/os/os.proto
+
+The OS service provides an interface for OS installation on a Target. 
+The Client progresses through 3 RPCs: 
+1) Installation - provide the Target with the OS package. 
+2) Activation - activate an installed OS package. 
+3) Verification – verify the installed and activated version 
+
+Additional CLI: show gnxi os
+
+OS installation, activation, and verification API https://github.com/google/gnxi/tree/master/gnoi_os
+
+17.5
+
+Bundle mode will be converted to Install at reboot
+
+DEVNET-1468 49 reset.proto 17.7 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public gNOI reset.proto
+
+Factory reset using a single API call is used as part of RMA, re-provisioning, security, and ZTP workflows for 
+automation 
+This gNOI API is described at https://github.com/openconfig/gnoi/blob/master/factory_reset/ 
+with tooling from https://github.com/google/gnxi/tree/master/gnoi_reset 
+• gNOI defines a set of gRPC-based microservices for executing operational commands on network devices. Reset has support for the start RPC operation which programmatically uses the “factory-reset all” or “factory-reset switch all all” for stacks 
+• The feature is supported when the device is installed using install mode and not when using the legacy bundle mode. During the factory reset operation the current operating system image files are used to boot the device with after the operation completes 
+• Secure write of the disks with zero’s is an optional and supported security feature when the “zero_fill” option and configuration flag is used 
+• Zero fill supported on the following platforms: C9300, C9400, C9500, C9500/H*, C9800 
+
+* zero fill on C9500/H post 17.7.1
+
+17.7
+
+DEVNET-1468 51 © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public gNOI reset.proto - tooling go get github.com/google/gnxi/gnoi_reset go install github.com/google/gnxi/gnoi_reset auto@pod24-xelab:~$ gnoi_reset F1012 14:44:19.032795 2715507] Please provide a -target_name show gnxi state detail
+
+Similar to previous gNOI implementations the recommended tooling is gnoi_reset from Google’s gNxI Github repository
+
+https://github.com/google/gnxi/tree/master/gnoi_reset
+
+17.7
+
+gNOI reset.proto example – zero fill auto@pod24-xelab:~$ ./gnoi_reset -target_addr 10.1.1.5:50052 -target_name c9300 -notls -zero_fill I1014 11:53:15.248633 2761247 gnoi_reset.go:59] Reset Called Successfully!
+
+17.7
+
+### Tooling YANG Suite Terraform
+
+Cisco YANG Suite • YANG API Testing and Validation Environment • Construct and test YANG based APIs over NETCONF, RESTCONF, gRPC and gNMI • IOS XE / IOS XR / NX OS platforms
+
+Now Generally Available !
+
+developer.cisco.com/yangsuite github.com/CiscoDevNet/yangsuite
+
+##### What’s Included
+
+• Initial Release: 
+• Plugin and YANG File Manager, Datasets and diffs 
+• Device Manager 
+• NETCONF (Python), gRPC Telemetry 
+• Docker install support with HTTPS 
+• Second Release: 
+• RESTCONF 
+• gNMI 
+• Python Integrations 
+• Third Release: 
+• gRPC Telemetry with TLS Support 
+• SNMP OID to YANG Xpath Mapping 
+• Ansible Integrations 
+• Pip install support 
+
+Additional plugins
+
+Core plugins
+
+##### Terraform is…
+
+Infrastructure as Code (IaC) Software Tool providing a consistent CLI workflow to manage hundreds of cloud services. Terraform codifies cloud APIs into declarative configuration files.
+
+Terraform uses the RESTCONF API
+
+• Cloud Native Tooling circa 2014 from HashiCorp 
+• Agentless, single binary file 
+• Zero server-side dependencies 
+
+##### What’s IaC?
+
+Learn more about IaC here: https://developer.cisco.com/iac/#:~:text=Adopting%20Infrastructure%20as%20Code%20allows,data%20center%20to%20the%20edge.
+
+Infrastructure as Code (IaC) is the process of managing changes through code, rather than a manual process
+
+User IaC Determines the how
+
+Infra
+
+Previous approach Imperative
+
+IaC Approach Declarative
+
+User Infra
+
+Here’s the step-by-step procedure
+
+Here’s the end result I want
+
+##### IOS XE Terraform Provider
+
+Documentation and details about the provider are available on the Hashicorp Registry https://registry.terraform.io/providers/CiscoDevNet/iosxe/latest
+
+Source code is in the GitHub Repository: https://github.com/CiscoDevNet/terraform-provider-iosxe/
+
+DEVNET-1468 59
+
+Terraform resource utilizing the CLI RPC https://registry.terraform.io/providers/CiscoDevNet/iosxe/latest/docs/resources/cli
+
+##### Terraform Terminology
+
+Execution Plan File: terraform.tf
+
+Resource: vlan_get
+
+Provider: iosxe
+
+Resource: vlan_put
+
+An execution plan file defines the provider and resources. It is written in HashiCorp Configuration Language (HCL), similar to JSON, and stored with a .tf extension
+
+A provider is a plugin to make a collection of resources accessible
+
+A resource (or infrastructure resource) describes one or more infrastructure objects managed by Terraform. With the IOS XE Terraform provider, resources can be considered the same as a configurable feature
+
+Terraform uses an execution plan file with a provider and resource definitions
+
+terraform { required_providers { iosxe = { source = "CiscoDevNet/iosxe" version = ">=0.5.0"
+
+} } }
+
+provider "iosxe" { username = var.device_username password = var.device_password url = var.host_url
+
+}
+
+resource "iosxe_vlan" "example" { vlan_id = 511 name = "Vlan511" shutdown = false
+
+}
+
+data "iosxe_vlan" "example" { vlan_id = 511
+
+}
+
+Terraform for Model Driven Telemetry https://registry.terraform.io/providers/CiscoDevNet/iosxe/latest/docs/resources/mdt_subscription https://registry.terraform.io/providers/CiscoDevNet/iosxe/latest/docs/data-sources/mdt_subscription https://github.com/jeremycohoe/cisco-ios-xe-panda-lab-terraform
+
+Enable gRPC Dial-Out telemetry subscriptions for the POE and Basic Device Monitoring use cases
+
+Lab Guide Steps: 
+1. Introduction 
+2. IOS XE CLI pre-req 
+3. Terraform Install & headers, device variables 
+4. Variables and config for MDT subscription 
+5. Terraform configuration for device monitoring 
+6. TF Workflow: init, plan, apply & destroy 
+7. Validation with TF and CLI 
+8. Conclusion 
+DEVNET-1468 62 
+
+##### Use the Docker Container with the Terraform files
+
+##### included!
+
+1. Ensure Docker is installed 
+2. Run the following commands 
+1. docker pull jeremycohoe/tig_mdt 
+2. docker run -ti -p 3000:3000 -p 57500:57500 jeremycohoe/tig_mdt 
+3. Identify the container ID 
+1. docker ps 
+4. Enter into the container 
+1. docker exec -it CONTAINER_ID /bin/bash 
+1. Note: replace CONTAINER_ID with the ID found in step 3 
+5. Navigate to the correct folder 
+1. cd 
+2. cd cisco-ios-xe-panda-lab-terraform 
+6. Modify the device credentials in the header.tf file 
+provider "iosxe" { 
+username = "admin"  replace with Cisco IOS XE device username 
+password = "XXXXXXXX"  replace with Cisco IOS XE device password 
+url = "https://your-switch-hostname-or-ip"  replace with Cisco IOS XE device hostname or I 
+
+}
+
+7. Configure the Cisco IOS XE device using Terraform
+
+##### DEMO – install docker container and use Terraform files to configure telemetry subscriptions
+
+##### Ansible is…
+
+Ansible is an open-source, Infrastructure as Code (IaC) Software suite. It is agentless, meaning there is no installation and no requirements on the target device, other than having an accessible API or interface. Ansible is a state-LESS tooling. This means, Ansible does NOT look at the current configuration state before making changes.
+
+Ansible can be used with the Cisco IOS XE NETCONF or RESTCONF API
+
+• minimal in nature and provides a secure and reliable way to interact with remote devices 
+• highly adaptable and commonly used with other automation tools to accomplish complex workflows. 
+
+Typically used for device config, not infrastructure management © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Example Ansible Playbook
+
+DEVNET-1468 66 https://github.com/jeremycohoe/ansible-config-samples/blob/master/add_sub_17.7.yaml
+
+Creates a MDT subscription
+
+Resources
+
+cisco
+
+Lz{@/
+
+##### Cisco Catalyst IOS XE Programmability Sessions at Cisco Live Europe Amsterdam 2024
+
+| Monday Feb 5 | | | Tuesday Feb 6 May 2017 | | Wednesday Feb 7 June 2017 | | | Thursday Feb 8 | | Friday Feb 9 | | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 11AM DEVLIT-2083: | | | 11:30AM DEVNET-1441: | | 1:30PM DEVNET-2464: | | | 2:30PM BRKOPS-2455: | | | | |
+| Automate Cisco IOS XE | | | Catalyst 9000 Virtual | | How to Become a Cisco | | | Infrastructure as Code | | | | |
+| Device Configuration | | | topology simulation and | | IOS XE Terraform Expert | | | with Cisco Catalyst 9000 | | | | |
+| | | | configuration management | | | | | | | | | |
+| Using Terraform (Story) | | | solutions (Ama+Jeremy) | | (Story) | | | Virtual (Ama+Jeremy) | | | | |
+
+| 1:30PM CISCOU-1024: | | | 11:30AM DEVLIT-2787: | | 4:30PM CISCOU-2021: | | | | | | | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Model Driven Telemetry | | | Explore and visualize YANG | | gNMI Oh My! Automation | | | | | | | |
+| | | | | | | | | 2:30PM DEVNET-1468: | | | | |
+| with Cisco IOS XE made | | | models with YANG Suite | | with the gRPC micro | | | | | | | |
+| | | | | | | | | Programmability, | | | | |
+| Simple (Jeremy) | | | (Story) | | services on IOS XE | | | Automation Model | | | | |
+
+11AM DEVLIT-2083: 
+1:30PM DEVNET-2464: 
+Automate Cisco IOS XE 
+How to Become a Cisco 
+Device Configuration 
+IOS XE Terraform Expert 
+Using Terraform (Story) 
+(Story) 
+(Jeremy) 
+3:30PM DEVLIT-1965: 
+Automation using 
+multiple API's in the IOS 
+XE Device 
+Programmability Lab 
+(Jeremy) 
+
+2:30PM DEVNET-1468: Programmability, Automation Model Driven Telemetry on Cisco IOS XE with a dash of YANG Suite (Story)
+
+11:30AM DEVNET-1441: 
+Catalyst 9000 Virtual 
+topology simulation and 
+configuration management 
+solutions (Ama+Jeremy) 
+11:30AM DEVLIT-2787: 
+Explore and visualize YANG 
+models with YANG Suite 
+(Story) 
+1:30PM DEVWKS-2270: 
+Implementing Cisco IOS XE 
+Model Driven Telemetry with 
+Telegraf, InfluxDB, and 
+Grafana (Jeremy) 
+1:30PM CISCOU-2013: 
+Explore Cisco IOS XE 
+Automation Tooling and Use 
+Cases (Story) 
+4:30PM DEVLIT-2062: 
+Getting Started with Secure 
+Zero Touch Provisioning 
+(Story) 
+
+Session Levels: Beginner Intermediate
+
+Learn more about sessions this week and on-demand: https://blogs.cisco.com/developer/i osxeciscoliveemea2024 DEVNET-1468 68
+
+© 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco DevNet Site
+
+The one-stop-shop for Cisco IOS XE Programmability resources including videos, white papers, labs and more!
+
+https://developer.cisco.com/iosxe/
+
+##### White Paper - API
+
+Website: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-catalyst-programmability-automation-wp.html PDF: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-catalyst-programmability-automation-wp.pdf
+
+http://cs.co/apiwp http://cs.co/apiwppdf
+
+MDT White Paper coming soon!
+
+##### DEVNET-1468 70 dCloud Programmability
+
+| | https://dcloud2.cisco.com/demo/catalyst-9000-ios-xe-programmability-automation-lab-v1 | | “Cisco Catalyst 9000 IOS XE Programmability & Automation Lab v1” | | | https://dcloud.cisco.com | | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | Use Cases: EVPN: Ansible with CLI deployment of EVPN solutions EVPN management over RESTCONF/YANG with Postman Declarative EVPN fabric management with Terraform | | | | | | | Model Driven Telemetry Telemetry configuration with CLI and YANG Suite Collection with TIG_MDT container and tooling YANG Programmability YANG Suite tooling and integrations to YANG API’s Ansible integrations |
+| | Tooling and Integrations YANG Suite • • • Telemetry • • Postman / RESTCONF • Terraform/RESTCONF • Ansible | NETCONF/RESTCONF/gNMI API • NETCONF/gNMI Dial-In Telemetry gRPC TIG stack in Docker Grafana dashboard for device health EVPN fabric API calls Declarative EVPN fabric management | Ansible integration Dial-Out Telemetry receiver | | | | | Ubuntu VM Details: Syslog receiver from all switches TFTP config backup See slide Windows VM Details VS Code Terraform @ folder Ansible @ folder Chrome browser YANG Suite, Grafana Bash/PS/Cmd shells SSH into C9K or Ubuntu Postman Workspace for EVPN 3x C9K Virtual VM’s |
+| | • | EVPN solution enablement using CLI | | | | | | |
+| | | | | | | | | |
+| | | | | | | | | |
+
+VLAN1 c9k-spine
+
+IP: 198.18.1.21 
+developer / C1sco12345 
+c9k-leaf1 
+IP: 198.18.1.31 
+developer / C1sco12345 
+c9k-leaf2 
+
+IP: 198.18.1.32 developer / C1sco12345 c9kvdd-1 - unconfigured
+
+c9kvdd-7 - unconfigured © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public © 2024 Cisco and/or its affiliates. All rights reserved. Cisco Public
+
+##### Cisco IOS XE Programmability – Booksprint Book
+
+Table of Contents Authors Acknowledgments About this Book
+
+Introduction
+
+Why Programmability Matters 
+Lifecycle of Network Device Operations 
+Use Cases 
+Operational Approaches 
+Next Steps 
+General Concepts 
+Cisco IOS XE 
+What is Programmability? 
+Application Programming Interfaces (APIs) 
+Programming Languages 
+Structured Data 
+Data Encoding Formats 
+Day 0 Device Onboarding 
+Introduction 
+Zero-Touch Provisioning (ZTP) Scenarios 
+Basic ZTP Workow 
+Advanced ZTP Workows 
+Considerations 
+Next Steps 
+
+YANG
+
+Overview YANG Concepts YANG Native vs Open Data Models YANG Data Model Highlights YANG Tools Network Device APIs Overview NETCONF RESTCONF Comparison of NETCONF and
+
+RESTCONF
+
+Next Steps
+
+Telemetry
+
+Overview 
+Operational Data 
+Flow Data 
+Use Cases 
+Subscription Tools 
+Data Collectors 
+
+Python
+
+Overview 
+Python WebUI Sandbox 
+On-Box Python 
+Advanced On-Box Python 
+Common Issues 
+
+Guest Shell
+
+Introduction Security Confuration and Updates Resource Allocation Use Cases Next Steps Application Hosting Introduction Cisco Application-Hosting Framework Containers and Virtual Machines Use Case Next Steps
+
+Controllers
+
+Introduction Common Controllers Why Use a Controller? DevOps and NetDevOps Introduction Continuous Integration and Delivery DevOps Tools Next Steps
+
+Appendices
+
+Additional Resources Acronyms
+
+http://cs.co/programmabilitybook OR https://www.cisco.com/c/dam/en/us/products/collateral/enterprise-networks/nb-06-ios-xe-prog-ebook-cte-en.pdf
+
+https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/1713/b_1713_programmability_cg.html
+
+##### Programmability Configuration Guide
+
+##### Learning Lab and Blogs: Telemetry
+
+https://developer.cisco.com/learning/modules/iosxe_telemetry https://blogs.cisco.com/developer/model-driven-telemetry-sandbox https://blogs.cisco.com/developer/getting-started-with-model-driven-telemetry https://youtu.be/QwwZakkWBng
+
+cisco
+
+Lu{/&/
+
